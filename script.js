@@ -1686,7 +1686,7 @@ function openItem(type, index) {
       title: b.title,
       meta: [b.publisher, b.year, b.pages && `${b.pages} পৃষ্ঠা`, b.price].filter(Boolean).join(" · "),
       bodyHtml: ((window.bjReader && b.cover && window.bjReader.has(b.slug)) ? `<div class="bj-mcover bj-has" data-bj-read="${esc(b.slug)}" role="button" tabindex="0" aria-label="${esc(b.title)} — একটু পড়ে দেখুন"><img src="${esc(b.cover)}" alt="${esc(b.title)} — প্রচ্ছদ"><span class="bj-tab"><i>↗</i><b>একটু পড়ে দেখুন</b></span></div>` : "") + (isFilled(b.summary) ? `<p>${esc(b.summary)}</p>` : ""),
-      actionsHtml: (cartButton(index) ? cartButton(index) + waOutline(index) : orderButton(index, "WhatsApp-এ অর্ডার করুন")) + sampleButton(index) + reviewsButton(b) + copyLinkButton(b) + synopsisButton(index),
+      actionsHtml: (cartButton(index) ? cartButton(index) + waOutline(index) : orderButton(index, "WhatsApp-এ অর্ডার করুন")) + sampleButton(index) + reviewsButton(b) + copyLinkButton(b) + (window.rkTabs ? window.rkTabs.html(b) : synopsisButton(index)),
     });
     setBookHash(b);
   } else if (type === "ebook") {
