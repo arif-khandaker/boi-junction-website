@@ -739,3 +739,12 @@ picture{display:contents}
 /* অফার স্ট্রিপের "সাশ্রয়" ট্যাগ মোবাইলে ভেঙে যেত — এক লাইনে রাখা */
 .rk-offer em { display: inline-block; white-space: nowrap; margin-top: 4px; }
 .rk-offer s, .rk-offer strong { white-space: nowrap; }
+
+/* কম্বো সেট: একটার পর একটা বদলায় (সব কার্ড এক ঘরে ওপর-নিচে, একটাই দেখা যায়) */
+.set-slider { display: grid; }
+.set-slider > .set-card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s; }
+.set-slider > .set-card.is-on { opacity: 1; visibility: visible; }
+.set-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.set-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: #cbd2dc; cursor: pointer; transition: width .25s, background .25s; }
+.set-dots button.is-on { width: 26px; border-radius: 999px; background: var(--rk-blue, #2b5fb4); }
+@media (prefers-reduced-motion: reduce) { .set-slider > .set-card { transition: none; } }

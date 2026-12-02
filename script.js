@@ -1804,6 +1804,12 @@ const cartCount = () => cart.reduce((n, x) => n + x.qty, 0);
 const SETS = [
   { id: "thriller3", title: "থ্রিলারপ্রেমীর তিন বই", price: 3400, slugs: ["ekhane-tabij-bikri-hoy", "akulpathar", "boro-bhai"],
     perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
+  { id: "love3", title: "ভালোবাসা ও সংসারের তিন বই", price: 2100, slugs: ["nira", "gulshan", "bedona-ronger-bari"],
+    perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
+  { id: "dark3", title: "রহস্য ও অন্ধকারের তিন বই", price: 1900, slugs: ["ajat", "banalata-sen", "unamanush"],
+    perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
+  { id: "life3", title: "জীবন ও রহস্যের তিন বই", price: 2200, slugs: ["asman-jominer-upakhyan", "ajmeri", "ekdin"],
+    perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
 ];
 const setCount = (st) => Math.min(...st.slugs.map((sl) => { const x = cart.find((c) => c.slug === sl); return x ? x.qty : 0; }));
 const setSum = (st) => st.slugs.reduce((n, sl) => n + priceOf(bookBySlug(sl)), 0);
@@ -2748,7 +2754,7 @@ if (yearEl) yearEl.textContent = toBn(new Date().getFullYear());
 (function () {
   const box = document.getElementById("book-sets");
   if (box) {
-    box.innerHTML = SETS.map((st) => {
+    const cards = SETS.map((st) => {
       const bs = st.slugs.map(bookBySlug).filter(Boolean);
       if (bs.length !== st.slugs.length) return "";
       return `<div class="set-card"><p class="set-eyebrow">✦ বিশেষ সেট</p><h3>${esc(st.title)}</h3>
@@ -2758,7 +2764,25 @@ if (yearEl) yearEl.textContent = toBn(new Date().getFullYear());
         <p class="set-save"><span>🎉 ছাড় ${taka(setSum(st) - st.price)}</span></p>
         <ul class="set-perks">${st.perks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
         <button class="btn btn-gold" data-cart-act="add-set" data-slug="${esc(st.id)}">সেটটি কার্টে নিন</button></div>`;
-    }).join("");
+    }).filter(Boolean);
+    /* সেটগুলো একটার পর একটা, প্রতি ২ সেকেন্ডে নিজে নিজে বদলায়। ছুঁলে বা ঘরের ওপর মাউস রাখলে থামে। */
+    const SLIDE_MS = 2000;
+    box.innerHTML = `<div class="set-slider" role="region" aria-label="কম্বো সেট">${cards.join("")}</div>` +
+      (cards.length > 1 ? `<div class="set-dots">${cards.map((_, i) => `<button type="button" data-set-dot="${i}" aria-label="সেট ${toBn(i + 1)}"></button>`).join("")}</div>` : "");
+    const slides = [...box.querySelectorAll(".set-card")], dots = [...box.querySelectorAll("[data-set-dot]")];
+    let cur = 0, timer = null, held = false;
+    const show = (i) => { cur = (i + slides.length) % slides.length; slides.forEach((c, n) => c.classList.toggle("is-on", n === cur)); dots.forEach((d, n) => d.classList.toggle("is-on", n === cur)); };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const go = () => { stop(); if (slides.length > 1 && !held && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) timer = setInterval(() => show(cur + 1), SLIDE_MS); };
+    show(0); go();
+    dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.setDot); go(); }));
+    box.addEventListener("mouseenter", () => { held = true; stop(); });
+    box.addEventListener("mouseleave", () => { held = false; go(); });
+    box.addEventListener("focusin", () => { held = true; stop(); });
+    box.addEventListener("focusout", () => { held = false; go(); });
+    box.addEventListener("touchstart", () => { held = true; stop(); }, { passive: true });
+    box.addEventListener("touchend", () => { setTimeout(() => { held = false; go(); }, 6000); }, { passive: true });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else go(); });
   }
   const qbox = document.getElementById("quote-cards");
   if (!qbox) return;
