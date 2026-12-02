@@ -735,3 +735,7 @@ picture{display:contents}
 .ih-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 10px var(--a);transform-origin:left;animation:ihLeft 3s linear forwards}
 @keyframes ihLeft{to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.install-headline *,.install-headline::after{animation:none!important}.ih-txt{clip-path:none}.ih-go{opacity:.9}}
+
+/* অফার স্ট্রিপের "সাশ্রয়" ট্যাগ মোবাইলে ভেঙে যেত — এক লাইনে রাখা */
+.rk-offer em { display: inline-block; white-space: nowrap; margin-top: 4px; }
+.rk-offer s, .rk-offer strong { white-space: nowrap; }
