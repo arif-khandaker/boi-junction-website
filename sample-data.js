@@ -399,8 +399,8 @@ window.BJ_SAMPLES = {
       "pub": "অনিন্দ্য প্রকাশ",
       "sty": {
         "g": "right:14.8%;top:11.2%;font-weight:400",
-        "tt": "top:14.4%;font-size:12.6cqw;font-weight:400;letter-spacing:.32em;padding-left:.32em;-webkit-text-stroke:.2cqw #222;color:#222",
-        "au": "top:26.9%;font-size:5.6cqw;font-weight:400;-webkit-text-stroke:.15cqw #222;color:#222",
+        "tt": "top:14.4%;font-size:12.6cqw;font-weight:400;letter-spacing:.32em;padding-left:.32em;-webkit-text-stroke:0.1cqw #2a2a2a;color:#222",
+        "au": "top:26.9%;font-size:5.6cqw;font-weight:400;-webkit-text-stroke:0.075cqw #2a2a2a;color:#222",
         "ar": "left:15.5%;width:68.8%;aspect-ratio:700/762;top:35%"
       }
     },
@@ -560,8 +560,8 @@ window.BJ_SAMPLES = {
       "by": "আরিফ খন্দকার",
       "pub": "অনিন্দ্য প্রকাশ",
       "sty": {
-        "tt": "top:11%;font-size:8.6cqw;font-weight:400;-webkit-text-stroke:.15cqw #222;color:#222",
-        "au": "top:20.2%;font-size:5.2cqw;font-weight:400;-webkit-text-stroke:.12cqw #222;color:#222",
+        "tt": "top:11%;font-size:8.6cqw;font-weight:400;-webkit-text-stroke:0.075cqw #2a2a2a;color:#222",
+        "au": "top:20.2%;font-size:5.2cqw;font-weight:400;-webkit-text-stroke:0.06cqw #2a2a2a;color:#222",
         "ar": "left:15.3%;width:67.9%;aspect-ratio:745/773;top:32.7%"
       }
     },
@@ -726,8 +726,8 @@ window.BJ_SAMPLES = {
       "by": "আরিফ খন্দকার",
       "pub": "অনিন্দ্য প্রকাশ",
       "sty": {
-        "tt": "top:9%;font-size:16cqw;font-weight:700;-webkit-text-stroke:.2cqw #000",
-        "au": "top:22.4%;font-size:7.4cqw;font-weight:400;-webkit-text-stroke:.1cqw #000",
+        "tt": "top:9%;font-size:16cqw;font-weight:700;-webkit-text-stroke:0.1cqw #2a2a2a",
+        "au": "top:22.4%;font-size:7.4cqw;font-weight:400;-webkit-text-stroke:0.05cqw #2a2a2a",
         "ar": "left:14.3%;width:71.8%;aspect-ratio:788/841;top:31%",
         "pu": "top:83%"
       }
