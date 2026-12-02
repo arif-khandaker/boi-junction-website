@@ -65,6 +65,8 @@
     + ".bj-pg.v3.ttl .tx{text-align:center;left:0;right:0;top:10%}.bj-pg.v3.ttl .tx p{margin:0}.bj-pg.v3.ttl p.t{font-size:6.8cqw;line-height:8.6cqw;-webkit-text-stroke:.3cqw #000}.bj-pg.v3.ttl p.a{font-size:3.9cqw;line-height:5.4cqw;margin-top:31cqw}.bj-pg.v3.ttl p.pb{font-size:4cqw;line-height:5cqw;font-weight:700;margin-top:57.5cqw}"
     + ".bj-pg.v3.dd .tx{text-align:center;left:0;right:0;top:28%;line-height:3.5cqw}.bj-pg.v3.dd .tx p+p{margin-top:0}.bj-pg.v3.dd p.b{font-weight:700;letter-spacing:.35em;font-size:2.5cqw}.bj-pg.v3.dd p{font-size:2.35cqw}.bj-pg.v3.dd p.dl{height:0;line-height:0;font-size:0;border-top:.2cqw dashed #777;width:27%;margin:1.7cqw auto}"
     + ".bj-pg.v3 .toc{display:grid;grid-template-columns:46% 54%;text-align:left}.bj-pg.v3 .toc .c2{border-left:.2cqw solid #000;padding-left:3.8%}.bj-pg.v3 .toc .r{display:flex;justify-content:space-between;font-size:2.35cqw;line-height:3.3cqw}.bj-pg.v3 .toc .r i{font-style:normal;padding-left:1.5cqw}.bj-pg.v3 .toc .c1{padding-right:3.8%}"
+    + ".bj-pg.v5{aspect-ratio:1098/1620}.bj-pg.v5 .tx{left:7.7%;right:9.1%;top:8.8%;bottom:2%;font-size:3cqw;line-height:4.49cqw}.bj-pg.v5 .tx p+p{text-indent:0}.bj-pg.v5 .tx p.i{text-indent:6cqw}.bj-pg.v5 .tx p.sp{height:4.49cqw}.bj-pg.v5 .tx h3{text-align:center;font-size:3.1cqw;line-height:4.49cqw;margin:0 0 2.2cqw}.bj-pg.v5 .tx p.g{margin-top:1.3cqw}.bj-pg.v5 .tx p.sg{margin-top:4.5cqw;font-weight:700;text-align:left}.bj-pg.v5 .tx p.sg2{text-align:left}"
+    + ".bj-pg.v5 .no{bottom:auto;font-size:2.6cqw}.bj-pg.v5 .ab{position:absolute;margin:0;white-space:nowrap}.bj-pg.v5 .gb{position:absolute;background:#dde1dd}.bj-pg.v5 .gb p{margin:0;text-align:justify;text-justify:inter-word}.bj-pg.v5 .gb .bx{position:absolute}.bj-pg.v5 .gb .im{position:absolute;background:#fff center/cover no-repeat;box-sizing:border-box}"
     + ".bj-x{position:fixed;left:14px;top:12px;z-index:100002;width:44px;height:44px;border-radius:50%;border:0;background:#c9433f;color:#fff;font:400 26px/1 sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}"
     + ".bj-z{position:fixed;right:12px;top:12px;z-index:100002;display:flex;gap:8px}"
     + ".bj-z button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(40,40,40,.78);color:#fff;font:600 22px/1 sans-serif;cursor:pointer}"
@@ -78,7 +80,7 @@
   var wm = '<div class="wm" aria-hidden="true"><b>' + WM + "</b><small>BOIJUNCTION.COM</small></div>";
 
   function pageHtml(d, p) {
-    var h = "", cls = "bj-pg " + p.k + (d.v2 ? " v2" : "") + (d.v3 ? " v3" : "") + (d.v2 && p.art && !d.th ? (p.n === 7 ? " t1" : " t2") : "") + (p.cls ? " " + p.cls : ""), art = 'style="background-image:url(' + esc(d.art || d.cover) + ')"';
+    var h = "", cls = "bj-pg " + p.k + (d.v2 ? " v2" : "") + (d.v3 ? " v3" : "") + (d.v5 ? " v5" : "") + (d.v2 && p.art && !d.th ? (p.n === 7 ? " t1" : " t2") : "") + (p.cls ? " " + p.cls : ""), art = 'style="background-image:url(' + esc(d.art || d.cover) + ')"';
     if (p.k === "half") h = "<p>" + esc(p.t) + "</p>";
     else if (p.k === "title" && p.abs) return '<div class="' + cls + '" data-n="' + p.n + '"><p class="ab g" style="' + ((p.sty || {}).g || "") + '">' + esc(p.genre) + '</p><h2 class="ab tt" style="' + ((p.sty || {}).tt || "") + '">' + esc(p.t) + '</h2><p class="ab au" style="' + ((p.sty || {}).au || "") + '">' + esc(p.by) + '</p><div class="ar" style="' + ((p.sty || {}).ar || "") + ";background-image:url(" + esc(d.art || d.cover) + ')"></div><p class="ab pu" style="' + ((p.sty || {}).pu || "") + '">' + esc(p.pub) + "</p>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
     else if (p.k === "title" && p.byFirst) h = '<p class="by">' + esc(p.by) + "</p><h2 class=\"c\">" + esc(p.tt || p.t).replace(/\n/g, "<br>") + '</h2><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
@@ -86,6 +88,7 @@
     else if (p.k === "credits") h = p.lines.map(function (l) { return (l === "" || l === "---") ? '<div class="gap"></div>' : '<p class="' + (/^[A-Za-z0-9]/.test(l) ? "en" : "") + '">' + esc(l) + "</p>"; }).join("");
     else if (p.k === "img") return '<div class="' + cls + '" data-n="' + p.n + '" style="background:#fff url(' + esc(p.src) + ') center/cover no-repeat">' + wm + "</div>";
     else if (p.k === "toc") { var col = function (a) { return a.map(function (r) { return '<div class="r"><span>' + esc(r[0]) + "</span><i>" + esc(r[1]) + "</i></div>"; }).join(""); }; h = "<h3>" + esc(p.h) + '</h3><div class="toc"><div class="c1">' + col(p.c1) + '</div><div class="c2">' + col(p.c2) + "</div></div>"; }
+    else if (p.k === "raw") return '<div class="' + cls + '" data-n="' + p.n + '"' + (p.pgs ? ' style="' + p.pgs + '"' : "") + ">" + p.html + wm + (p.nonum ? "" : '<div class="no" style="' + (p.nos || "") + '">' + bn(p.n) + "</div>") + "</div>";
     else if (p.k === "blank") h = "";
     else {
       if (p.art) h += '<div class="art thumb" ' + (d.th ? 'style="background-image:url(' + esc(d.art || d.cover) + ");" + d.th + '"' : art) + "></div>";
@@ -93,7 +96,7 @@
       h += (p.p || []).map(function (t, i) { return t === "" ? '<p class="sp"></p>' : "<p" + (p.pc && p.pc[i] ? ' class="' + p.pc[i] + '"' : (i === 0 && p.ind ? ' class="i"' : "")) + ">" + esc(t).replace(/\n/g, "<br>") + "</p>"; }).join("");
       if (p.sig) h += '<p class="sig">' + esc(p.sig[0]) + "<span>" + esc(p.sig[1] || "") + "</span></p>";
     }
-    return '<div class="' + cls + '" data-n="' + p.n + '"><div class="tx"' + (p.txs ? ' style="' + p.txs + '"' : "") + ">" + h + "</div>" + wm + (p.nonum ? "" : '<div class="no">' + (p.no ? esc(p.no) : bn(p.n)) + "</div>") + "</div>";
+    return '<div class="' + cls + '" data-n="' + p.n + '"' + (p.pgs ? ' style="' + p.pgs + '"' : "") + '><div class="tx"' + (p.txs ? ' style="' + p.txs + '"' : "") + ">" + h + "</div>" + wm + (p.nonum ? "" : '<div class="no"' + (p.nos ? ' style="' + p.nos + '"' : "") + '>' + (p.no ? esc(p.no) : bn(p.n)) + "</div>") + "</div>";
   }
 
   var host = null, keyH = null;
