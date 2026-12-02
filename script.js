@@ -1810,6 +1810,8 @@ const SETS = [
     perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
   { id: "life3", title: "জীবন ও রহস্যের তিন বই", price: 2200, slugs: ["asman-jominer-upakhyan", "ajmeri", "ekdin"],
     perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
+  { id: "thrill5", title: "রোমাঞ্চ ও শিহরণের তিন বই", price: 2300, slugs: ["rojonigandha-resort", "choukath", "falguni-lane"],
+    perks: ["লেখকের অটোগ্রাফ", "লেখকের হাতে লেখা চিঠি", "ফ্রি ডেলিভারি"] },
 ];
 const setCount = (st) => Math.min(...st.slugs.map((sl) => { const x = cart.find((c) => c.slug === sl); return x ? x.qty : 0; }));
 const setSum = (st) => st.slugs.reduce((n, sl) => n + priceOf(bookBySlug(sl)), 0);
