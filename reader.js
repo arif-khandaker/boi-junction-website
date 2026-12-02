@@ -33,6 +33,8 @@
     + ".bj-pg.title .tx{top:15%;text-align:left;left:25%;right:25%}"
     + ".bj-pg.title small{display:block;font-size:2.2cqw;margin-bottom:.4em}"
     + ".bj-pg.title h2{margin:0;font-size:7.4cqw;line-height:1.15;font-weight:500}"
+    + ".bj-pg.title h2.c{text-align:center;font-size:6.6cqw;line-height:1.3;margin:0 0 .6em;padding:0 8%}"
+    + ".bj-pg.title .tx:has(h2.c){text-align:center}"
     + ".bj-pg.title .by{font-size:4.2cqw;text-align:center;margin:.6em 0 .6em}"
     + ".bj-pg .art{display:block;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#000}"
     + ".bj-pg.title .art{width:100%;aspect-ratio:577/527;margin:0 auto}"
@@ -57,13 +59,14 @@
   function pageHtml(d, p) {
     var h = "", cls = "bj-pg " + p.k, art = 'style="background-image:url(' + esc(d.art || d.cover) + ')"';
     if (p.k === "half") h = "<p>" + esc(p.t) + "</p>";
+    else if (p.k === "title" && p.byFirst) h = '<p class="by">' + esc(p.by) + "</p><h2 class=\"c\">" + esc(p.tt || p.t).replace(/\n/g, "<br>") + '</h2><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
     else if (p.k === "title") h = "<small>" + esc(p.genre) + "</small><h2>" + esc(p.t) + '</h2><p class="by">' + esc(p.by) + '</p><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
     else if (p.k === "credits") h = p.lines.map(function (l) { return (l === "" || l === "---") ? '<div class="gap"></div>' : '<p class="' + (/^[A-Za-z0-9]/.test(l) ? "en" : "") + '">' + esc(l) + "</p>"; }).join("");
     else if (p.k === "blank") h = "";
     else {
       if (p.art) h += '<div class="art thumb" ' + art + "></div>";
       if (p.h) h += "<h3>" + esc(p.h) + "</h3>";
-      h += (p.p || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+      h += (p.p || []).map(function (t) { return "<p>" + esc(t).replace(/\n/g, "<br>") + "</p>"; }).join("");
       if (p.sig) h += '<p class="sig">' + esc(p.sig[0]) + "<span>" + esc(p.sig[1] || "") + "</span></p>";
     }
     return '<div class="' + cls + '" data-n="' + p.n + '"><div class="tx">' + h + "</div>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
