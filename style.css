@@ -1891,3 +1891,8 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .install-text span{font-size:13px;opacity:.75}
 .install-go{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:999px;padding:9px 18px;background:#1b1710;color:#e8c97a;cursor:pointer;flex:none}
 .install-x{font:inherit;font-size:24px;line-height:1;border:0;background:transparent;color:#6b624f;cursor:pointer;padding:4px 6px;flex:none}
+
+/* প্রি অর্ডার */
+.cover-badge.cover-pre{background:#d41f2b;color:#fff;left:0;right:auto;padding:6px 16px 6px 14px;border-radius:0 999px 999px 0;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.rk-pre{display:flex;gap:10px;align-items:center;margin:12px 0 16px;padding:10px 12px;border:1.5px solid #d41f2b;border-radius:12px;background:rgba(212,31,43,.08);color:#d41f2b;font-weight:700;font-size:15px;line-height:1.5}
+.rk-pre i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#d41f2b;animation:rkpre 1.2s infinite}@keyframes rkpre{50%{opacity:.25}}
