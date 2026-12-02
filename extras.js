@@ -164,6 +164,8 @@
     o.innerHTML = `<div class="tko-panel"><button type="button" class="tko-x" aria-label="বন্ধ করুন">×</button>` +
       `<p class="tko-h">আপনার যাত্রার টিকিট তৈরি</p>${snap.passenger ? `<p class="tko-pno">আপনি বই জংশনের <b>${bn(snap.passenger)}</b> নম্বর যাত্রী 🎫</p>` : ""}<img class="tko-img" src="${url}" alt="বই জংশন যাত্রার টিকিট — ${esc(snap.name || "পাঠক")}" width="540" height="750">` +
       `<p class="tko-ref">অর্ডার নম্বর: <b id="tko-refv">${esc(snap.ref || "")}</b> <button type="button" class="tko-copy" id="tko-copy">কপি</button><small>“ডাকপিয়ন” অংশে এই নম্বর দিলে অর্ডার এখন কোথায় দেখতে পাবেন।</small></p>` +
+      `<p class="tko-s" style="margin-top:10px">✅ আপনার অর্ডার আমরা পেয়েছি। শীঘ্রই ফোন বা WhatsApp-এ নিশ্চিত করা হবে। চাইলে নিচের বোতামে অর্ডার নম্বর পাঠিয়ে রাখুন।</p>` +
+      (typeof waLink === "function" ? `<div class="tko-act"><a class="btn btn-gold" target="_blank" rel="noopener" href="${esc(waLink("আসসালামু আলাইকুম, আমি " + (snap.name || "") + "। বই জংশনে অর্ডার করেছি। অর্ডার নম্বর: " + (snap.ref || "") + "। দয়া করে নিশ্চিত করুন।"))}">WhatsApp-এ নিশ্চিত করুন</a></div>` : "") +
       `<p class="tko-s">ছবিটা সেভ করে Facebook বা Instagram-এ দিন। বই জংশনকে ট্যাগ করতে ভুলবেন না।</p>` +
       `<div class="tko-act"><button type="button" class="btn btn-gold" id="tko-share">শেয়ার করুন</button><a class="btn btn-outline-gold" id="tko-save" href="${url}" download="boi-junction-ticket.png">ছবি সেভ করুন</a></div></div>`;
     document.body.appendChild(o); tkOverlay = o;

@@ -1809,6 +1809,14 @@ const setCount = (st) => Math.min(...st.slugs.map((sl) => { const x = cart.find(
 const setSum = (st) => st.slugs.reduce((n, sl) => n + priceOf(bookBySlug(sl)), 0);
 const cartSets = () => SETS.map((st) => ({ st, k: setCount(st) })).filter((x) => x.k > 0);
 const cartSetDiscount = () => cartSets().reduce((n, x) => n + x.k * (setSum(x.st) - x.st.price), 0);
+/* কুপন কোড: নতুন কোড যোগ করতে বা বদলাতে এই তালিকা বদলান। off = কত টাকা ছাড়, min = কমপক্ষে কত টাকার বই কিনলে চলবে। */
+const COUPONS = {
+  FB50: { off: 50, min: 500, label: "ফেসবুক পাঠকদের জন্য" },
+};
+let cartCoupon = "";
+const couponInfo = () => COUPONS[cartCoupon] || null;
+const cartBase = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
+const cartCouponOff = () => { const c = couponInfo(); if (!c || !cart.length) return 0; const b = cartBase(); return b >= c.min ? Math.min(c.off, b) : 0; };
 const FREE_DELIVERY_MIN = 3000; /* এই টাকার বই কিনলে ডেলিভারি ফ্রি */
 const cartFreeDelivery = () => cartSets().length > 0 || cartTotal() >= FREE_DELIVERY_MIN;
 const cartFreeReason = () => (cartSets().length > 0 ? "সেট অফারে" : `${taka(FREE_DELIVERY_MIN)}-এর বই কেনায়`);
@@ -1826,7 +1834,7 @@ function cartSuggest() {
   pool = pool.slice(0, 3);
   return `<div class="cart-suggest"><h4>এর সঙ্গে আরও নিতে পারেন</h4><div class="cs-row">${pool.map((b) => `<div class="cs-item">${b.cover ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy">` : ""}<strong>${esc(b.title)}</strong><em>${taka(priceOf(b))}</em><button type="button" class="btn btn-gold" data-cart-add="${esc(b.slug)}">+ যোগ করুন</button></div>`).join("")}</div></div>`;
 }
-const cartTotal = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
+const cartTotal = () => cartBase() - cartCouponOff();
 
 /* অর্ডার পাঠানোর পর "যাত্রার টিকিট" বানানোর জন্য কার্টের ছবি (কার্ট খালি করার আগে) */
 function orderSnap(ref) {
@@ -1912,6 +1920,7 @@ function cartOrderMessage() {
     ...lines,
     "",
     ...cartSets().map((x) => `সেট: ${x.st.title} × ${toBn(x.k)} (ছাড় ধরে)`),
+    ...(cartCouponOff() > 0 ? [`কুপন: ${cartCoupon} (ছাড় ${taka(cartCouponOff())})`] : []),
     `বইয়ের মোট দাম: ${taka(cartTotal())}`,
     cartFreeDelivery() ? `ডেলিভারি: ফ্রি (${cartFreeReason()}); সাথে লেখকের অটোগ্রাফ` : "ডেলিভারি খরচ: আলাদা (দয়া করে জানাবেন)",
     "",
@@ -1945,6 +1954,12 @@ function cartEbooksBlock() {
   </div>`;
 }
 
+function cartCouponBox() {
+  const c = couponInfo();
+  if (c && cartCouponOff() > 0) return `<p class="cart-setnote">🏷️ কুপন <b>${esc(cartCoupon)}</b> — ছাড় ${taka(cartCouponOff())} <button type="button" class="cart-remove" style="position:static;display:inline" data-cart-act="coupon-remove" aria-label="কুপন সরান">×</button></p>`;
+  const msg = c ? `<small style="display:block;color:#b42318">এই কুপনে কমপক্ষে ${taka(c.min)}-এর বই লাগবে।</small>` : "";
+  return `<div class="cart-coupon" style="display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap"><input id="cf-coupon" placeholder="কুপন কোড থাকলে লিখুন" autocapitalize="characters" autocomplete="off" style="flex:1;min-width:150px;padding:10px 12px;border:1px solid #d0d5dd;border-radius:10px;font:inherit"><button type="button" class="btn btn-outline-gold" data-cart-act="coupon-apply" style="padding:10px 18px">প্রয়োগ</button>${msg}</div>`;
+}
 function renderCart() {
   const body = $("#modal-body");
   const actions = $("#modal-actions");
@@ -1985,6 +2000,7 @@ function renderCart() {
       <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের স্বাক্ষরসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
       ${cartFreeBar()}
+      ${cartCouponBox()}
       <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
       ${cartSuggest()}
       <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : "ডেলিভারি খরচ আলাদা। ঠিকানা অনুযায়ী অর্ডারের পর WhatsApp-এ জানানো হবে।"}</p>` + cartEbooksBlock();
@@ -2069,6 +2085,14 @@ function cartAction(act, slug) {
   if (act === "inc" && row) row.qty = Math.min(10, row.qty + 1);
   else if (act === "dec" && row) row.qty = Math.max(1, row.qty - 1);
   else if (act === "rm" && row) cart = cart.filter((x) => x.slug !== slug);
+  else if (act === "coupon-apply") {
+    const f = document.getElementById("cf-coupon"); const code = f ? f.value.trim().toUpperCase().replace(/\s/g, "") : "";
+    if (!code) return toast("কুপন কোড লিখুন");
+    if (!COUPONS[code]) return toast("এই কুপন কোডটি সঠিক নয়");
+    cartCoupon = code;
+    if (cartCouponOff() > 0) toast("কুপন প্রয়োগ হয়েছে ✓");
+  }
+  else if (act === "coupon-remove") cartCoupon = "";
   else if (act === "forget") { forgetBuyer(); toast("সংরক্ষিত তথ্য মুছে ফেলা হয়েছে"); }
   else if (act === "to-cart") cartStep = "cart";
   else if (act === "add-set") { const st = SETS.find((z) => z.id === slug); if (st) { st.slugs.forEach((sl) => { if (!cart.some((c) => c.slug === sl)) cart.push({ slug: sl, qty: 1 }); }); cartStep = "cart"; saveCart(); updateFab(); openCart(); return; } }
@@ -2111,7 +2135,7 @@ function cartAction(act, slug) {
       orderSending = false;
       if (!j || !j.success) throw new Error("fail");
       if (window.akTrack) akTrack("order_sent", { currency: "BDT", value: total, method: "site", items });
-      cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
+      cart = []; cartCoupon = ""; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
       closeModal();
       toast(`ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। অর্ডার নম্বর: ${ref}`);
       if (window.bjSaveOrder) window.bjSaveOrder(snap, "site");
@@ -2126,7 +2150,7 @@ function cartAction(act, slug) {
     const snapWa = orderSnap(newOrderRef());
     if (openWhatsApp(`অর্ডার নম্বর: ${snapWa.ref}\n\n` + cartOrderMessage())) {
       if (window.akTrack) akTrack("order_sent", { currency: "BDT", value: cartTotal(), items: cart.map((x) => ({ item_id: x.slug, quantity: x.qty })) });
-      cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
+      cart = []; cartCoupon = ""; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
       closeModal();
       toast("ধন্যবাদ! WhatsApp-এ অর্ডার পাঠিয়ে দিন");
       if (window.bjSaveOrder) window.bjSaveOrder(snapWa, "whatsapp");

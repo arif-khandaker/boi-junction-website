@@ -39,7 +39,7 @@ async function load(){
     const q=fs.query(fs.collection(db,"orders"),fs.orderBy("createdAt","desc"),fs.limit(300));
     ORD=(await fs.getDocs(q)).docs.map(d=>{const x=d.data();x.id=d.id;x.t=x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():Date.now();return x;});
   }catch(e){$("list").innerHTML='<p class="err">অর্ডার আনা যায়নি। Firestore নিয়ম (rules) প্রকাশ করা হয়েছে কিনা দেখুন।</p>';return;}
-  stats();render();
+  stats();render();backupNag();
 }
 function dayKey(t){return new Date(t+6*3600e3).toISOString().slice(0,10);}
 function stats(){
@@ -103,7 +103,17 @@ $("list").addEventListener("change",async e=>{
     const o=ORD.find(x=>x.id===ref);if(o){o.status=st;const l=art.querySelector('a[href^="https://wa.me"]');if(l)l.href=wa(o);}ok.textContent="সংরক্ষিত ✓";stats();
   }catch(err){ok.innerHTML='<span class="err">সংরক্ষণ হয়নি</span>';}
 });
+function backupNag(){
+  let t=0;try{t=+localStorage.getItem("bj_backup")||0;}catch(e){}
+  let el=$("bknag");
+  if(!el){el=document.createElement("p");el.id="bknag";el.className="note";$("csv").parentNode.after(el);}
+  const d=t?Math.floor((Date.now()-t)/864e5):-1;
+  if(t&&d<7){el.textContent="✅ শেষ ব্যাকআপ: "+(d<1?"আজ":bn(d)+" দিন আগে");el.className="note";}
+  else{el.textContent="⚠️ "+(t?"শেষ ব্যাকআপ "+bn(d)+" দিন আগে।":"এখনো ব্যাকআপ নেওয়া হয়নি।")+" ওপরের CSV বোতামে চেপে অর্ডারের কপি রেখে দিন।";el.className="err";}
+}
 $("csv").onclick=()=>{
+  try{localStorage.setItem("bj_backup",String(Date.now()));}catch(e){}
+  setTimeout(backupNag,50);
   const cols=["ref","date","name","phone","area","address","items","total","method","status"];
   const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
   const lines=[cols.join(",")].concat(ORD.map(o=>[o.ref,new Date(o.t).toISOString(),o.name,o.phone,o.area,o.address,(o.items||[]).map(i=>i.title+" x"+i.qty).join("; "),o.total,o.method,o.status].map(q).join(",")));
