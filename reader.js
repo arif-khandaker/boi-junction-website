@@ -84,7 +84,7 @@
       h += (p.p || []).map(function (t, i) { return t === "" ? '<p class="sp"></p>' : "<p" + (p.pc && p.pc[i] ? ' class="' + p.pc[i] + '"' : (i === 0 && p.ind ? ' class="i"' : "")) + ">" + esc(t).replace(/\n/g, "<br>") + "</p>"; }).join("");
       if (p.sig) h += '<p class="sig">' + esc(p.sig[0]) + "<span>" + esc(p.sig[1] || "") + "</span></p>";
     }
-    return '<div class="' + cls + '" data-n="' + p.n + '"><div class="tx">' + h + "</div>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
+    return '<div class="' + cls + '" data-n="' + p.n + '"><div class="tx"' + (p.txs ? ' style="' + p.txs + '"' : "") + ">" + h + "</div>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
   }
 
   var host = null, keyH = null;
