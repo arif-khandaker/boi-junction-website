@@ -1714,6 +1714,7 @@ function openItem(type, index) {
     setBookHash(b);
   } else if (type === "sample") {
     const b = BOOKS[index];
+    if (b && window.bjReader && window.bjReader.has(b.slug)) { window.bjReader.open(b.slug); return; }
     if (!b || !hasSample(b)) return;
     openModal({
       kicker: "একটু পড়ে দেখুন",
