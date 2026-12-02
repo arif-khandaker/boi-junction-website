@@ -7,6 +7,7 @@ window.BJ_SAMPLES = {
     title: "অকূলপাথার",
     author: "আরিফ খন্দকার",
     cover: "/3797-4.jpg",
+    art: "/akulpathar-art.jpg",
     pages: [
       { n: 1, k: "half", t: "অকূলপাথার" },
       { n: 2, k: "blank" },

@@ -1,114 +1,103 @@
-/* বই জংশন — "একটু পড়ে দেখুন" পাতা-পড়ুয়া (Rokomari-ধাঁচের নমুনা পাঠ)।
-   তথ্য আসে sample-data.js থেকে (window.BJ_SAMPLES)। */
+/* বই জংশন — "একটু পড়ে দেখুন" (রকমারি-ধাঁচ): বইয়ের মাপের সাদা পাতা পরপর স্ক্রল, জুম করা যায়।
+   তথ্য আসে sample-data.js (window.BJ_SAMPLES) থেকে। */
 (function () {
   "use strict";
   var S = window.BJ_SAMPLES || {};
   var bn = function (n) { return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var SERIF = "'AK Serif','Noto Serif Bengali','Noto Sans Bengali',serif";
 
   var css = ""
-    + ".bj-tab{position:absolute;left:0;bottom:14px;z-index:5;background:#d92d2d;color:#fff;font:700 13px/1 'Noto Sans Bengali','AK Sans',sans-serif;padding:10px 14px 10px 12px;border-radius:0 22px 22px 0;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;border:0;display:inline-flex;align-items:center;gap:6px;animation:bjtab 2.6s ease-in-out infinite}"
-    + ".bj-tab:hover{background:#b91f1f}"
-    + "@keyframes bjtab{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}"
-    + "@media (prefers-reduced-motion:reduce){.bj-tab{animation:none}}"
+    /* প্রচ্ছদের পাশে লাল ঊর্ধ্বমুখী লেখা */
+    + ".bj-has{cursor:pointer}"
+    + ".bj-tab{position:absolute;left:0;top:0;bottom:0;width:30px;z-index:5;background:#d92d2d;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:2px 0 10px rgba(0,0,0,.35)}"
+    + ".bj-tab b{writing-mode:vertical-rl;transform:rotate(180deg);font:700 14px/1 'Noto Sans Bengali','AK Sans',sans-serif;letter-spacing:.02em;white-space:nowrap}"
+    + ".bj-tab i{position:absolute;top:8px;left:0;right:0;text-align:center;font-style:normal;font-size:17px;line-height:1;color:#b6f5c4;animation:bjnudge 1.6s ease-in-out infinite}"
+    + "@keyframes bjnudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}"
+    + "@media (prefers-reduced-motion:reduce){.bj-tab i{animation:none}}"
     + ".bj-wrap{position:relative;display:block}"
-    + ".bj-rd{position:fixed;inset:0;z-index:100000;background:#0c0a07;display:flex;flex-direction:column;font-family:'Noto Sans Bengali','AK Sans',sans-serif}"
-    + ".bj-rd-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#17120d;color:#f1e6cf;border-bottom:1px solid rgba(201,164,92,.3)}"
-    + ".bj-rd-top b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
-    + ".bj-rd-top button{background:none;border:1px solid rgba(201,164,92,.45);color:#f1e6cf;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}"
-    + ".bj-rd-body{flex:1;overflow:auto;padding:14px 10px;-webkit-overflow-scrolling:touch}"
-    + ".bj-pg{position:relative;max-width:560px;margin:0 auto;background:#fbf6ea;color:#2a2118;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:34px 26px 54px;min-height:70vh;overflow:hidden;line-height:1.85;font-size:17px;font-family:'AK Serif','Noto Serif Bengali','Noto Sans Bengali',serif}"
-    + ".bj-pg p{margin:0 0 .9em;text-align:justify}"
-    + ".bj-pg h3{text-align:center;margin:0 0 1em;font-size:22px}"
-    + ".bj-pg .sig{text-align:right;margin-top:1.4em;line-height:1.5}"
-    + ".bj-pg .no{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:14px;color:#6b5a40}"
-    + ".bj-pg.half,.bj-pg.title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}"
-    + ".bj-pg.half h2{font-size:30px;margin:0}"
-    + ".bj-pg.title h2{font-size:38px;margin:.3em 0}"
-    + ".bj-pg.title small{letter-spacing:.2em;color:#7a1f2b}"
-    + ".bj-pg.credits{font-size:13.5px;line-height:1.55;text-align:center}"
-    + ".bj-pg.credits p{margin:0;text-align:center}"
-    + ".bj-pg.credits .gap{height:.7em}"
-    + ".bj-pg.credits .en{font-family:Georgia,serif;font-size:12.5px}"
-    + ".bj-pg.ded{display:flex;flex-direction:column;justify-content:center;font-style:italic;text-align:center}"
-    + ".bj-pg.ded p{text-align:center}"
-    + ".bj-pg.blank .no{color:#a89b82}"
-    + ".bj-pg .art{display:block;width:70px;margin:0 auto 18px;border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,.25)}"
-    + ".bj-wm{position:absolute;inset:-20%;pointer-events:none;display:grid;grid-template-columns:repeat(3,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg);opacity:.085;user-select:none;z-index:2}"
-    + ".bj-wm span{font:800 34px/1 'Noto Sans Bengali','AK Sans',sans-serif;white-space:nowrap;padding:34px 0}"
-    + ".bj-rd-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;background:#17120d;border-top:1px solid rgba(201,164,92,.3);color:#f1e6cf}"
-    + ".bj-rd-nav button{background:#2a2118;border:1px solid rgba(201,164,92,.45);color:#f1e6cf;border-radius:8px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer}"
-    + ".bj-rd-nav button:disabled{opacity:.35}"
-    + ".bj-rd-nav .cta{background:#d92d2d;border-color:#d92d2d;color:#fff;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:15px}"
-    + ".bj-end{max-width:560px;margin:14px auto 0;text-align:center;color:#f1e6cf;font-size:15px}";
+    /* পাঠক */
+    + ".bj-rd{position:fixed;inset:0;z-index:100000;background:#a9a9a9;display:flex;flex-direction:column;font-family:'Noto Sans Bengali','AK Sans',sans-serif}"
+    + ".bj-rd-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:12px 12px 24px}"
+    + ".bj-rd-in{margin:0 auto;width:min(100%,820px);transition:width .15s}"
+    + ".bj-pg{position:relative;background:#fff;color:#111;aspect-ratio:1098/1417;margin:0 0 22px;container-type:inline-size;overflow:hidden;font-family:" + SERIF + "}"
+    + ".bj-pg .tx{position:absolute;left:21.3%;right:21.2%;top:10.4%;bottom:9.6%;overflow:hidden;font-size:2.2cqw;line-height:2.72cqw;text-align:justify;text-justify:inter-word}"
+    + ".bj-pg .tx p{margin:0}.bj-pg .tx p+p{text-indent:2.6em}"
+    + ".bj-pg .tx h3{margin:0 0 1.1em;text-align:center;font-size:2.6cqw;line-height:3cqw}"
+    + ".bj-pg .tx .sig{margin-top:2.2em;text-indent:0;text-align:left;font-weight:700}.bj-pg .tx .sig span{font-weight:400;display:block}"
+    + ".bj-pg .no{position:absolute;left:0;right:0;bottom:6.2%;text-align:center;font-size:2.1cqw;line-height:1}"
+    + ".bj-pg .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;user-select:none;opacity:.13;z-index:3;white-space:nowrap}"
+    + ".bj-pg .wm b{display:block;font:800 8.4cqw/1.1 'Noto Sans Bengali','AK Sans',sans-serif}"
+    + ".bj-pg .wm small{display:block;font:600 1.9cqw/1.6 'Noto Sans Bengali',sans-serif;letter-spacing:.3em;color:#444}"
+    + ".bj-pg.half .tx{top:12.5%;text-align:center;font-size:3.1cqw;font-weight:700}"
+    + ".bj-pg.title .tx{top:15%;text-align:left;left:25%;right:25%}"
+    + ".bj-pg.title small{display:block;font-size:2.2cqw;margin-bottom:.4em}"
+    + ".bj-pg.title h2{margin:0;font-size:7.4cqw;line-height:1.15;font-weight:500}"
+    + ".bj-pg.title .by{font-size:4.2cqw;text-align:center;margin:.6em 0 .6em}"
+    + ".bj-pg .art{display:block;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#000}"
+    + ".bj-pg.title .art{width:100%;aspect-ratio:577/527;margin:0 auto}"
+    + ".bj-pg.title .pub{text-align:center;margin-top:5%;font-size:3cqw}"
+    + ".bj-pg.credits .tx{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:1.62cqw;line-height:1.95cqw;top:22%;bottom:22%}"
+    + ".bj-pg.credits p{text-indent:0!important}.bj-pg.credits .en{font-family:'Times New Roman',Georgia,serif}.bj-pg.credits .gap{height:.55em}"
+    + ".bj-pg.ded .tx{top:31%;text-align:right;bottom:30%}.bj-pg.ded p{text-indent:0!important}.bj-pg.ded h3{text-align:right;font-weight:500;font-size:2.3cqw;margin-bottom:1.3em}"
+    + ".bj-pg.ded p+p{margin-top:1.3em}"
+    + ".bj-pg .thumb{width:14.2%;aspect-ratio:577/527;margin:0 0 5.2% 0}"
+    + ".bj-x{position:fixed;left:14px;top:12px;z-index:100002;width:44px;height:44px;border-radius:50%;border:0;background:#c9433f;color:#fff;font:400 26px/1 sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}"
+    + ".bj-z{position:fixed;right:12px;top:12px;z-index:100002;display:flex;gap:8px}"
+    + ".bj-z button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(40,40,40,.78);color:#fff;font:600 22px/1 sans-serif;cursor:pointer}"
+    + ".bj-end{max-width:820px;margin:0 auto;text-align:center;color:#111;font-size:16px;padding:6px 0 10px}"
+    + ".bj-bar{display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.2)}"
+    + ".bj-bar .btn{flex:1;text-align:center;border:0;border-radius:8px;padding:14px 8px;font:700 17px/1 'Noto Sans Bengali','AK Sans',sans-serif;text-decoration:none;cursor:pointer;color:#fff}"
+    + ".bj-bar .cart{background:#2f5fad}.bj-bar .back{background:#e08a2e}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var WM = '<span style="color:#7a1f2b">ব</span><span style="color:#f28c1e">ই</span> <span style="color:#d92d2d">জং</span><span style="color:#111">শ</span><span style="color:#7a1f2b">ন</span>';
-  function wm() { var h = ""; for (var i = 0; i < 18; i++) h += "<span>" + WM + "</span>"; return '<div class="bj-wm" aria-hidden="true">' + h + "</div>"; }
+  var wm = '<div class="wm" aria-hidden="true"><b>' + WM + "</b><small>BOIJUNCTION.COM</small></div>";
 
   function pageHtml(d, p) {
-    var h = "", cls = "bj-pg " + p.k;
-    if (p.k === "half") h = "<h2>" + esc(p.t) + "</h2>";
-    else if (p.k === "title") h = "<small>" + esc(p.genre) + "</small><h2>" + esc(p.t) + "</h2><p style='text-align:center'>" + esc(p.by) + "</p><p style='text-align:center;color:#6b5a40'>" + esc(p.pub) + "</p>";
-    else if (p.k === "credits") h = p.lines.map(function (l) { return l === "" ? '<div class="gap"></div>' : l === "---" ? '<div class="gap"></div>' : '<p class="' + (/^[A-Za-z0-9 ]/.test(l) ? "en" : "") + '">' + esc(l) + "</p>"; }).join("");
+    var h = "", cls = "bj-pg " + p.k, art = 'style="background-image:url(' + esc(d.art || d.cover) + ')"';
+    if (p.k === "half") h = "<p>" + esc(p.t) + "</p>";
+    else if (p.k === "title") h = "<small>" + esc(p.genre) + "</small><h2>" + esc(p.t) + '</h2><p class="by">' + esc(p.by) + '</p><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
+    else if (p.k === "credits") h = p.lines.map(function (l) { return (l === "" || l === "---") ? '<div class="gap"></div>' : '<p class="' + (/^[A-Za-z0-9]/.test(l) ? "en" : "") + '">' + esc(l) + "</p>"; }).join("");
     else if (p.k === "blank") h = "";
     else {
-      if (p.art) h += '<img class="art" src="' + esc(d.cover) + '" alt="">';
+      if (p.art) h += '<div class="art thumb" ' + art + "></div>";
       if (p.h) h += "<h3>" + esc(p.h) + "</h3>";
       h += (p.p || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
-      if (p.sig) h += '<p class="sig">' + p.sig.map(esc).join("<br>") + "</p>";
+      if (p.sig) h += '<p class="sig">' + esc(p.sig[0]) + "<span>" + esc(p.sig[1] || "") + "</span></p>";
     }
-    return '<div class="' + cls + '">' + h + wm() + '<div class="no">' + bn(p.n) + "</div></div>";
+    return '<div class="' + cls + '" data-n="' + p.n + '"><div class="tx">' + h + "</div>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
   }
 
   var host = null, keyH = null;
   function close() { if (host) { host.remove(); host = null; document.documentElement.style.overflow = ""; document.removeEventListener("keydown", keyH); } }
 
-  function open(slug, onPage) {
+  function open(slug) {
     var d = S[slug]; if (!d) return false;
     close();
-    var i = 0, total = d.pages.length;
     var onBookPage = typeof BOOKS === "undefined";
     host = document.createElement("div"); host.className = "bj-rd"; host.setAttribute("role", "dialog"); host.setAttribute("aria-label", d.title + " — একটু পড়ে দেখুন");
-    host.innerHTML = '<div class="bj-rd-top"><b>' + esc(d.title) + " — একটু পড়ে দেখুন</b><button type='button' data-x>✕ বন্ধ</button></div>"
-      + '<div class="bj-rd-body"></div>'
-      + '<div class="bj-rd-nav"><button type="button" data-prev>← আগের</button><span data-pos></span><button type="button" data-next>পরের →</button></div>';
+    var cta = onBookPage ? '<a class="btn cart" href="/#book-' + esc(slug) + '">কার্টে যোগ করুন</a>' : '<button type="button" class="btn cart" data-cart-add="' + esc(slug) + '" data-x>কার্টে যোগ করুন</button>';
+    host.innerHTML = '<button type="button" class="bj-x" data-x aria-label="বন্ধ করুন">×</button>'
+      + '<div class="bj-z"><button type="button" data-z="-1" aria-label="ছোট">−</button><button type="button" data-z="1" aria-label="বড়">+</button></div>'
+      + '<div class="bj-rd-sc"><div class="bj-rd-in">' + d.pages.map(function (p) { return pageHtml(d, p); }).join("")
+      + '<div class="bj-end">নমুনা এখানেই শেষ। পুরোটা পড়তে বইটি সংগ্রহ করুন।</div></div></div>'
+      + '<div class="bj-bar">' + cta + '<button type="button" class="btn back" data-x>বইয়ে ফিরুন</button></div>';
     document.body.appendChild(host); document.documentElement.style.overflow = "hidden";
-    var body = host.querySelector(".bj-rd-body"), pos = host.querySelector("[data-pos]"), prev = host.querySelector("[data-prev]"), next = host.querySelector("[data-next]"), nav = host.querySelector(".bj-rd-nav");
-    function ctaHtml() {
-      return onBookPage ? '<a class="cta" href="/#book-' + esc(slug) + '">কার্টে যোগ করুন</a>' : '<button type="button" class="cta" data-cart-add="' + esc(slug) + '" data-x>কার্টে যোগ করুন</button>';
-    }
-    function show(n) {
-      i = Math.max(0, Math.min(total - 1, n));
-      var h = pageHtml(d, d.pages[i]);
-      if (i === total - 1) h += '<div class="bj-end">… পুরোটা পড়তে বইটি সংগ্রহ করুন।<br><br>' + ctaHtml() + "</div>";
-      body.innerHTML = h; body.scrollTop = 0;
-      pos.textContent = "পৃষ্ঠা " + bn(d.pages[i].n) + " / " + bn(d.pages[total - 1].n) + " (নমুনা)";
-      prev.disabled = i === 0; next.disabled = i === total - 1;
-    }
+    var zoom = 1, inner = host.querySelector(".bj-rd-in");
     host.addEventListener("click", function (e) {
-      var t = e.target;
-      if (t.closest && t.closest("[data-x]")) { close(); }
-      else if (t.closest && t.closest("[data-prev]")) show(i - 1);
-      else if (t.closest && t.closest("[data-next]")) show(i + 1);
+      var t = e.target.closest ? e.target : e.target.parentNode;
+      var z = t.closest("[data-z]");
+      if (z) { zoom = Math.max(1, Math.min(3, zoom + (+z.dataset.z) * 0.5)); inner.style.width = "min(" + (zoom * 100) + "%," + (820 * zoom) + "px)"; if (zoom === 1) inner.style.width = ""; return; }
+      if (t.closest("[data-x]")) close();
     });
-    keyH = function (e) { if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1); };
+    keyH = function (e) { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", keyH);
-    var sx = null;
-    body.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
-    body.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) show(i + (dx < 0 ? 1 : -1)); sx = null; }, { passive: true });
-    show(onPage || 0);
     return true;
   }
   window.bjReader = { open: open, close: close, has: function (s) { return !!S[s]; } };
 
-  function tab(slug) {
-    var t = document.createElement("span");
-    t.className = "bj-tab"; t.setAttribute("role", "button"); t.setAttribute("tabindex", "0"); t.dataset.bjRead = slug;
-    t.innerHTML = "📖 একটু পড়ে দেখুন";
-    return t;
-  }
-  // কভারের ওপর ক্লিক ধরার জন্য capture, যাতে বইয়ের বিস্তারিত না খুলে রিডার খোলে
+  function tab() { var t = document.createElement("span"); t.className = "bj-tab"; t.innerHTML = "<i>↗</i><b>একটু পড়ে দেখুন</b>"; return t; }
   function hit(e) {
     var t = e.target.closest && e.target.closest("[data-bj-read]");
     if (!t) return;
@@ -118,21 +107,23 @@
   document.addEventListener("click", hit, true);
   document.addEventListener("keydown", hit, true);
 
+  function mark(el, slug) { el.dataset.bjRead = slug; el.classList.add("bj-has"); el.appendChild(tab()); }
   function decorate() {
     var books = (typeof BOOKS !== "undefined") ? BOOKS : null;
     if (books) {
       document.querySelectorAll('.book-cover[data-open="book"]').forEach(function (c) {
-        if (c.querySelector(".bj-tab")) return;
-        var b = books[+c.dataset.index]; if (b && S[b.slug]) c.appendChild(tab(b.slug));
+        if (c.dataset.bjRead) return;
+        var b = books[+c.dataset.index]; if (b && S[b.slug]) mark(c, b.slug);
       });
     } else {
       var slug = (location.pathname.match(/\/b\/([^/]+)/) || [])[1];
       var pic = document.querySelector(".book picture, .book > img");
       if (slug && S[slug] && pic && !pic.parentNode.classList.contains("bj-wrap")) {
-        var w = document.createElement("div"); w.className = "bj-wrap"; pic.parentNode.insertBefore(w, pic); w.appendChild(pic); w.appendChild(tab(slug));
+        var w = document.createElement("div"); w.className = "bj-wrap"; pic.parentNode.insertBefore(w, pic); w.appendChild(pic); mark(w, slug);
+        w.style.overflow = "hidden";
       }
     }
   }
   decorate();
-  if (window.MutationObserver) new MutationObserver(function () { decorate(); }).observe(document.body, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
 })();
