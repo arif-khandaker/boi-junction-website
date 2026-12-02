@@ -10,12 +10,12 @@
   var css = ""
     /* প্রচ্ছদের পাশে লাল ঊর্ধ্বমুখী লেখা */
     + ".bj-has{cursor:pointer}"
-    + ".bj-tab{position:absolute;left:0;top:0;bottom:0;width:30px;z-index:5;background:#d92d2d;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:2px 0 10px rgba(0,0,0,.35)}"
+    + ".bj-tab{position:absolute;left:9px;top:16%;z-index:5;padding:30px 8px 12px;background:rgba(217,45,45,.96);color:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.55)}"
     + ".bj-tab b{writing-mode:vertical-rl;transform:rotate(180deg);font:700 14px/1 'Noto Sans Bengali','AK Sans',sans-serif;letter-spacing:.02em;white-space:nowrap}"
-    + ".bj-tab i{position:absolute;top:8px;left:0;right:0;text-align:center;font-style:normal;font-size:17px;line-height:1;color:#b6f5c4;animation:bjnudge 1.6s ease-in-out infinite}"
+    + ".bj-tab i{position:absolute;top:7px;left:0;right:0;text-align:center;font-style:normal;font-size:17px;line-height:1;color:#b6f5c4;animation:bjnudge 1.6s ease-in-out infinite}"
     + "@keyframes bjnudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}"
     + "@media (prefers-reduced-motion:reduce){.bj-tab i{animation:none}}"
-    + ".bj-wrap{position:relative;display:block}"
+    + ".bj-wrap,.bj-mcover{position:relative;display:block;overflow:hidden}.bj-wrap{width:240px;max-width:100%}@media (max-width:640px){.bj-wrap{width:220px;margin:0 auto}}.bj-mcover{width:210px;max-width:70%;margin:0 auto 18px;border-radius:4px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8)}.bj-mcover img{display:block;width:100%;height:auto}"
     /* পাঠক */
     + ".bj-rd{position:fixed;inset:0;z-index:100000;background:#a9a9a9;display:flex;flex-direction:column;font-family:'Noto Sans Bengali','AK Sans',sans-serif}"
     + ".bj-rd-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:12px 12px 24px}"
@@ -111,16 +111,13 @@
   function decorate() {
     var books = (typeof BOOKS !== "undefined") ? BOOKS : null;
     if (books) {
-      document.querySelectorAll('.book-cover[data-open="book"]').forEach(function (c) {
-        if (c.dataset.bjRead) return;
-        var b = books[+c.dataset.index]; if (b && S[b.slug]) mark(c, b.slug);
-      });
+      return; // হোম পেজের কার্ডে নয়; বিস্তারিত খুললে প্রচ্ছদের ভেতরে ট্যাব আসে
     } else {
       var slug = (location.pathname.match(/\/b\/([^/]+)/) || [])[1];
       var pic = document.querySelector(".book picture, .book > img");
       if (slug && S[slug] && pic && !pic.parentNode.classList.contains("bj-wrap")) {
         var w = document.createElement("div"); w.className = "bj-wrap"; pic.parentNode.insertBefore(w, pic); w.appendChild(pic); mark(w, slug);
-        w.style.overflow = "hidden";
+        
       }
     }
   }
