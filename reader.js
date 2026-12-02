@@ -44,11 +44,14 @@
     + ".bj-pg.ded .tx{top:31%;text-align:right;bottom:30%}.bj-pg.ded p{text-indent:0!important}.bj-pg.ded h3{text-align:right;font-weight:500;font-size:2.3cqw;margin-bottom:1.3em}"
     + ".bj-pg.ded p+p{margin-top:1.3em}"
     + ".bj-pg .thumb{width:14.2%;aspect-ratio:577/527;margin:0 0 5.2% 0}"
-    + ".bj-pg{color:#000;-webkit-text-stroke:.1cqw #000}.bj-pg.v2{-webkit-text-stroke:.05cqw #000}.bj-pg .wm{-webkit-text-stroke:0}"
+    + ".bj-pg{color:#000;-webkit-text-stroke:.15cqw #000}.bj-pg.v2{-webkit-text-stroke:.1cqw #000}.bj-pg .wm{-webkit-text-stroke:0}"
     + ".bj-pg.v2{aspect-ratio:1098/1763}.bj-pg.v2 .tx{left:14.4%;right:14%;top:9.7%;bottom:9.4%;font-size:2.7cqw;line-height:3.64cqw}"
     + ".bj-pg.v2 .no{bottom:9.1%;font-size:2.6cqw}.bj-pg.v2 .tx p.i{text-indent:2.6em}.bj-pg.v2 .tx p.sp{height:2.6cqw}"
     + ".bj-pg.v2 .thumb{width:24.9%;aspect-ratio:195/199;margin:0 0 2cqw 0;border:.25cqw solid #000;background-color:#fff}"
     + ".bj-pg.v2.t1 .thumb{margin-top:5.8cqw}.bj-pg.v2.t2 .thumb{margin-top:10cqw}"
+    + ".bj-pg.v2.intro .tx{left:16.4%;right:16.5%;top:13.5%;font-size:2.8cqw;line-height:3.82cqw}"
+    + ".bj-pg.v2.intro .tx h3{font-size:3cqw;line-height:3.82cqw;margin:0 0 3.9cqw}.bj-pg.v2.intro .tx p+p{text-indent:0;margin-top:.7cqw}.bj-pg.v2.intro .tx p.sg{margin-top:4cqw;font-weight:700}.bj-pg.v2.intro .tx p.sg2{margin-top:0;font-weight:400}"
+    + ".bj-pg.v2.ded2 .tx{left:30%;right:13%;top:16.3%;font-size:2.5cqw;line-height:3.82cqw;text-align:right}.bj-pg.v2.ded2 .tx p+p{text-indent:0}.bj-pg.v2.ded2 .tx p.sp{height:3.82cqw}.bj-pg.v2.ded2 .tx p.b{font-weight:700}"
     + ".bj-pg.v2.title .ab{position:absolute;left:0;right:0;text-align:center;margin:0}"
     + ".bj-pg.v2.title .g{left:auto;right:15.8%;top:10.2%;font-size:3.6cqw;line-height:1.2}"
     + ".bj-pg.v2.title .tt{top:13.2%;font-size:15cqw;line-height:1.3;font-weight:900;white-space:nowrap;color:#000;-webkit-text-stroke:.35cqw #000}"
@@ -68,17 +71,17 @@
   var wm = '<div class="wm" aria-hidden="true"><b>' + WM + "</b><small>BOIJUNCTION.COM</small></div>";
 
   function pageHtml(d, p) {
-    var h = "", cls = "bj-pg " + p.k + (d.v2 ? " v2" : "") + (d.v2 && p.art ? (p.n === 7 ? " t1" : " t2") : ""), art = 'style="background-image:url(' + esc(d.art || d.cover) + ')"';
+    var h = "", cls = "bj-pg " + p.k + (d.v2 ? " v2" : "") + (d.v2 && p.art && !d.th ? (p.n === 7 ? " t1" : " t2") : "") + (p.cls ? " " + p.cls : ""), art = 'style="background-image:url(' + esc(d.art || d.cover) + ')"';
     if (p.k === "half") h = "<p>" + esc(p.t) + "</p>";
-    else if (p.k === "title" && p.abs) return '<div class="' + cls + '" data-n="' + p.n + '"><p class="ab g">' + esc(p.genre) + '</p><h2 class="ab tt">' + esc(p.t) + '</h2><p class="ab au">' + esc(p.by) + '</p><div class="ar" ' + art + '></div><p class="ab pu">' + esc(p.pub) + "</p>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
+    else if (p.k === "title" && p.abs) return '<div class="' + cls + '" data-n="' + p.n + '"><p class="ab g" style="' + ((p.sty || {}).g || "") + '">' + esc(p.genre) + '</p><h2 class="ab tt" style="' + ((p.sty || {}).tt || "") + '">' + esc(p.t) + '</h2><p class="ab au" style="' + ((p.sty || {}).au || "") + '">' + esc(p.by) + '</p><div class="ar" style="' + ((p.sty || {}).ar || "") + ";background-image:url(" + esc(d.art || d.cover) + ')"></div><p class="ab pu" style="' + ((p.sty || {}).pu || "") + '">' + esc(p.pub) + "</p>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
     else if (p.k === "title" && p.byFirst) h = '<p class="by">' + esc(p.by) + "</p><h2 class=\"c\">" + esc(p.tt || p.t).replace(/\n/g, "<br>") + '</h2><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
     else if (p.k === "title") h = "<small>" + esc(p.genre) + "</small><h2>" + esc(p.t) + '</h2><p class="by">' + esc(p.by) + '</p><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
     else if (p.k === "credits") h = p.lines.map(function (l) { return (l === "" || l === "---") ? '<div class="gap"></div>' : '<p class="' + (/^[A-Za-z0-9]/.test(l) ? "en" : "") + '">' + esc(l) + "</p>"; }).join("");
     else if (p.k === "blank") h = "";
     else {
-      if (p.art) h += '<div class="art thumb" ' + art + "></div>";
+      if (p.art) h += '<div class="art thumb" ' + (d.th ? 'style="background-image:url(' + esc(d.art || d.cover) + ");" + d.th + '"' : art) + "></div>";
       if (p.h) h += "<h3>" + esc(p.h) + "</h3>";
-      h += (p.p || []).map(function (t, i) { return t === "" ? '<p class="sp"></p>' : "<p" + (i === 0 && p.ind ? ' class="i"' : "") + ">" + esc(t).replace(/\n/g, "<br>") + "</p>"; }).join("");
+      h += (p.p || []).map(function (t, i) { return t === "" ? '<p class="sp"></p>' : "<p" + (p.pc && p.pc[i] ? ' class="' + p.pc[i] + '"' : (i === 0 && p.ind ? ' class="i"' : "")) + ">" + esc(t).replace(/\n/g, "<br>") + "</p>"; }).join("");
       if (p.sig) h += '<p class="sig">' + esc(p.sig[0]) + "<span>" + esc(p.sig[1] || "") + "</span></p>";
     }
     return '<div class="' + cls + '" data-n="' + p.n + '"><div class="tx">' + h + "</div>" + wm + '<div class="no">' + bn(p.n) + "</div></div>";
