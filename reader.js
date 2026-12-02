@@ -77,6 +77,7 @@
     else if (p.k === "title" && p.byFirst) h = '<p class="by">' + esc(p.by) + "</p><h2 class=\"c\">" + esc(p.tt || p.t).replace(/\n/g, "<br>") + '</h2><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
     else if (p.k === "title") h = "<small>" + esc(p.genre) + "</small><h2>" + esc(p.t) + '</h2><p class="by">' + esc(p.by) + '</p><div class="art" ' + art + '></div><p class="pub">' + esc(p.pub) + "</p>";
     else if (p.k === "credits") h = p.lines.map(function (l) { return (l === "" || l === "---") ? '<div class="gap"></div>' : '<p class="' + (/^[A-Za-z0-9]/.test(l) ? "en" : "") + '">' + esc(l) + "</p>"; }).join("");
+    else if (p.k === "img") return '<div class="' + cls + '" data-n="' + p.n + '" style="background:#fff url(' + esc(p.src) + ') center/cover no-repeat">' + wm + "</div>";
     else if (p.k === "blank") h = "";
     else {
       if (p.art) h += '<div class="art thumb" ' + (d.th ? 'style="background-image:url(' + esc(d.art || d.cover) + ");" + d.th + '"' : art) + "></div>";
