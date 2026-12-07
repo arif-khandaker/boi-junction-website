@@ -2220,7 +2220,12 @@ document.addEventListener("click", (e) => {
 
   const opener = e.target.closest("[data-open]");
   if (opener) {
-    openItem(opener.dataset.open, +opener.dataset.index);
+    /* বইয়ে চাপলে পপআপ নয়, বইয়ের পুরো পাতা (/b/<slug>/) খোলে */
+    const kind = opener.dataset.open;
+    const list = kind === "book" ? BOOKS : kind === "ebook" ? EBOOKS : null;
+    const item = list && list[+opener.dataset.index];
+    if (item && item.slug) { location.href = "/b/" + item.slug + "/"; return; }
+    openItem(kind, +opener.dataset.index);
     return;
   }
 

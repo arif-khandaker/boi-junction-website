@@ -31,7 +31,7 @@
     var rows = [["নাম", b.title], ["ধরন", b.genre], ["লেখক", '<a href="' + authorUrl() + '">' + AU + "</a>", 1], ["প্রকাশনী", b.publisher], ["প্রকাশকাল", b.year], ["পৃষ্ঠা", b.pages ? b.pages : ""], ["ভাষা", "বাংলা"], ["দেশ", "বাংলাদেশ"], ["মূল্য", b.price]];
     var spec = rows.filter(function (r) { return r[1] && String(r[1]).trim(); }).map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + (r[2] ? r[1] : esc(r[1])) + "</td></tr>"; }).join("");
     var tabs = [];
-    if (syn.length) tabs.push(["syn", "সারসংক্ষেপ", '<div class="rk-clamp">' + syn.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '</div><button type="button" class="rk-more" data-rk-more>Read more</button>']);
+    if (syn.length) tabs.push(["syn", "সারসংক্ষেপ", '<div class="rk-clamp">' + syn.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '</div><button type="button" class="rk-more" data-rk-more>আরও পড়ুন</button>']);
     tabs.push(["spec", "স্পেসিফিকেশন", '<table class="rk-spec">' + spec + "</table>"]);
     tabs.push(["au", "লেখক", '<a class="rk-au" href="' + authorUrl() + '"><img src="/author.jpg" alt="' + AU + '" loading="lazy"><div><b>' + AU + '</b><small>কথাসাহিত্যিক</small></div></a><p>আরিফ খন্দকার জন্মেছেন ২৩ আগস্ট, নরসিংদী শহরে।<br>কিন্তু তাঁর আসল বাসস্থান গল্পের ভেতর।</p><p>তিনি বিশ্বাস করেন, মানুষ বাঁচে গল্পের জন্য। গল্প শোনে বলেই মানুষ মানুষ থাকে। তাঁর লেখালেখির ভেতর তাই কোনো নির্দিষ্ট ঘরানা নেই—আছে কেবল গল্প বলার তাগিদ। গল্প, কবিতা, সায়েন্স ফিকশন, থ্রিলার, উপন্যাস—সবখানেই তিনি মূলত খুঁজে ফেরেন মানুষের ভেতরের নীরবতা, ভয়, প্রেম আর অনুচ্চারিত সত্য।</p><p>আরিফ খন্দকারের লেখায় সুখ আছে, তবে তা সহজ নয়। দুঃখ আছে, তবে তা একমাত্রিক নয়। তাঁর চরিত্ররা হাসে, কাঁদে, ভুল করে আবার নীরবে ভেঙেও পড়ে—একেবারে আমাদের মতোই। তিনি মনে করেন, গল্প ফুরিয়ে গেলে মানুষও ফুরিয়ে যায়। কিন্তু মানুষ ফুরিয়ে গেলেও গল্প থেকে যায়। এই সামান্য ব্যবধানটাই মানুষ আর গল্পের মধ্যে একমাত্র তফাৎ।</p><p>এ পর্যন্ত তাঁর প্রকাশিত বইয়ের সংখ্যা ৬১</p><p>কিন্তু সংখ্যার চেয়েও গুরুত্বপূর্ণ হলো—প্রতিটি বই একেকটি বলা গল্প। আরিফ খন্দকার এখনো সেই গল্প বলেই যেতে চান। কারণ তাঁর বিশ্বাস, যতদিন গল্প আছে, ততদিন মানুষও পুরোপুরি হারিয়ে যায় না।</p>'+'<a class="rk-au-link" href="' + booksUrl() + '">লেখকের সব বই ›</a>']);
     var PRE = (!o.noHead && b.preorder) ? '<div class="rk-pre"><i></i><span>প্রি অর্ডার চলছে — এখনই বুক করুন, লেখকের স্বাক্ষরসহ বই পাবেন</span></div>' : "";
@@ -51,7 +51,7 @@
     var m = e.target.closest && e.target.closest("[data-rk-more]");
     if (m) {
       var c = m.parentNode.querySelector(".rk-clamp"); var o = c.classList.toggle("open");
-      m.textContent = o ? "Read less" : "Read more";
+      m.textContent = o ? "কম পড়ুন" : "আরও পড়ুন";
     }
   });
   /* বইয়ের নিজস্ব পাতায়: পুরনো "সারসংক্ষেপ" অংশ ট্যাবে বদলে দেয় */
