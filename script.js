@@ -1370,7 +1370,7 @@ function renderBooks() {
       <p class="book-genre">${esc(book.genre)}</p>
       <h3 class="book-title"><a class="book-title-link" href="/b/${esc(book.slug || "")}/">${esc(book.title)}</a></h3>
       <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).concat(isFilled(book.price) ? [`<span class="price">${esc(book.price)}</span>`] : []).join(" · ")}</p>
-      ${book.out ? '<p class="book-stock out">Out of stock</p>' : canBuy(book) ? (book.preorder ? '<p class="book-stock pre">Pre-order open</p>' : '<p class="book-stock">Product in stock</p>') : ""}
+      ${book.out ? '<p class="book-stock out">স্টক শেষ</p>' : canBuy(book) ? (book.preorder ? '<p class="book-stock pre">প্রি-অর্ডার চলছে</p>' : '<p class="book-stock">স্টকে আছে</p>') : ""}
       ${canBuy(book) ? signedBadge() : ""}
       <div class="book-actions">
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
