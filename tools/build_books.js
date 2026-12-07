@@ -82,7 +82,7 @@ function bundleBox(b) {
   if (b.ebook || !buyable(b)) return "";
   const trio = bundleOf(b);
   const sum = trio.reduce((n, x) => n + num(x.price), 0);
-  return `<section class="bp-bundle"><h2>একসাথে কিনুন, বেশি সেভ করুন</h2><div class="bd" id="bd-box">${trio.map((x) => `<label class="bd-row"><input type="checkbox" checked data-slug="${esc(x.slug)}" data-price="${num(x.price)}">${pic(x.cover, `alt="${esc(x.title)}" loading="lazy"`)}<span class="bd-t">${esc(x.title)}<small>${taka(num(x.price))}</small></span></label>`).join("")}<div class="bd-total"><span>মোট</span><b id="bd-sum">${taka(sum)}</b></div><p class="bp-free" id="bp-free"></p><button type="button" class="btn" id="bd-add">এই ${bnum(trio.length)}টি বই কার্টে নিন</button><small class="bd-note">কার্টে গিয়ে বিকাশ, নগদ বা রকেটে পেমেন্ট করে অর্ডার নিশ্চিত করুন।</small></div></section>`;
+  return `<section class="bp-bundle"><h2>একসাথে কিনুন, বেশি সেভ করুন</h2><div class="bd" id="bd-box">${trio.map((x) => `<label class="bd-row"><input type="checkbox" checked data-slug="${esc(x.slug)}" data-price="${num(x.price)}">${pic(x.cover, `alt="${esc(x.title)}" loading="lazy"`)}<span class="bd-t">${esc(x.title)}<small>${taka(num(x.price))}</small></span></label>`).join("")}<div class="bd-total"><span>মোট</span><b id="bd-sum">${taka(sum)}</b></div><p class="bp-free" id="bp-free"></p><button type="button" class="btn" id="bd-add">এই ${bnum(trio.length)}টি বই কার্টে নিন</button><small class="bd-note">কার্টে গিয়ে সামান্য অগ্রিম (ডেলিভারি চার্জ, ফ্রি ডেলিভারিতে ১০০ টাকা বুকিং) পাঠিয়ে অর্ডার নিশ্চিত করুন; বাকি টাকা বই হাতে পেয়ে।</small></div></section>`;
 }
 function setBoxes(b) {
   let out = "";
@@ -90,7 +90,7 @@ function setBoxes(b) {
     const bs = st.slugs.map(bySlug).filter(Boolean);
     if (bs.length !== st.slugs.length) return;
     const sum = bs.reduce((n, x) => n + num(x.price), 0);
-    out += `<div class="bd set"><p class="bd-eye">✦ বিশেষ সেট</p><h3>${esc(st.title)}</h3><div class="bd-covers">${bs.map((x) => `${pic(x.cover, `alt="${esc(x.title)}" loading="lazy"`)}`).join("")}</div><p class="bd-names">${bs.map((x) => esc(x.title)).join(" · ")}</p><div class="bd-price"><s>${taka(sum)}</s><strong>${taka(st.price)}</strong></div><span class="bd-save">🎉 ছাড় ${taka(sum - st.price)}</span><ul>${st.perks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn" data-set-add="${st.slugs.join(",")}">সেটটি কার্টে নিন</button><small class="bd-note">কার্টে গিয়ে বিকাশ, নগদ বা রকেটে পেমেন্ট করুন।</small></div>`;
+    out += `<div class="bd set"><p class="bd-eye">✦ বিশেষ সেট</p><h3>${esc(st.title)}</h3><div class="bd-covers">${bs.map((x) => `${pic(x.cover, `alt="${esc(x.title)}" loading="lazy"`)}`).join("")}</div><p class="bd-names">${bs.map((x) => esc(x.title)).join(" · ")}</p><div class="bd-price"><s>${taka(sum)}</s><strong>${taka(st.price)}</strong></div><span class="bd-save">🎉 ছাড় ${taka(sum - st.price)}</span><ul>${st.perks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn" data-set-add="${st.slugs.join(",")}">সেটটি কার্টে নিন</button><small class="bd-note">কার্টে গিয়ে ১০০ টাকা বুকিং চার্জ পাঠিয়ে অর্ডার নিশ্চিত করুন; বাকি টাকা বই হাতে পেয়ে।</small></div>`;
   });
   return out ? `<div class="bp-sets">${out}</div>` : "";
 }
@@ -134,7 +134,7 @@ function page(b) {
   ].filter(Boolean);
   const pill = b.ebook ? `<span class="bp-pill eb">ইবুক</span>` : b.out ? `<span class="bp-pill out">স্টক আউট</span>` : b.preorder ? `<span class="bp-pill pre">প্রি অর্ডার চলছে</span>` : `<span class="bp-pill in">ইন স্টক</span>`;
   const hurry = canBuy && !b.preorder ? `<p class="bp-hurry">* স্টক আউট হওয়ার আগেই অর্ডার করুন</p>` : b.out ? `<p class="bp-hurry">এই বইটি এখন স্টক আউট। নতুন কপি এলে জানতে WhatsApp-এ লিখুন।</p>` : b.preorder ? `<p class="bp-hurry">* এখনই প্রি অর্ডার করে লেখকের স্বাক্ষরসহ কপি নিশ্চিত করুন</p>` : "";
-  const ship = canBuy ? `<div class="bp-ship"><h3>${ICON.truck} সম্ভাব্য ডেলিভারি</h3>${b.preorder ? "<p>প্রি অর্ডার করা বই হাতে এলেই আপনার ঠিকানায় পাঠানো হবে।</p>" : `<p id="bp-dates">ঢাকার ভেতরে ২৪ ঘণ্টায় এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টার মধ্যে পৌঁছাবে, ইনশাআল্লাহ।</p>`}<hr><p class="g">ডেলিভারি চার্জ: ঢাকার ভেতরে ৫০ টাকা, ঢাকার বাইরে ৯০ টাকা</p><p class="g2">পেমেন্ট: বিকাশ, নগদ বা রকেটে · ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি</p></div>` : "";
+  const ship = canBuy ? `<div class="bp-ship"><h3>${ICON.truck} সম্ভাব্য ডেলিভারি</h3>${b.preorder ? "<p>প্রি অর্ডার করা বই হাতে এলেই আপনার ঠিকানায় পাঠানো হবে।</p>" : `<p id="bp-dates">ঢাকার ভেতরে ২৪ ঘণ্টায় এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টার মধ্যে পৌঁছাবে, ইনশাআল্লাহ।</p>`}<hr><p class="g">ডেলিভারি চার্জ: ঢাকার ভেতরে ৫০ টাকা, ঢাকার বাইরে ৯০ টাকা</p><p class="g2">পেমেন্ট: ডেলিভারি চার্জ আগে (বিকাশ, নগদ বা রকেটে), বইয়ের দাম হাতে পেয়ে · ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি</p></div>` : "";
   const tabs = [];
   if (syn.length) tabs.push(["syn", "সারসংক্ষেপ", `<div class="bp-clamp" id="bp-clamp">${syn.map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div><button type="button" class="bp-more" id="bp-more">আরও পড়ুন</button>`]);
   tabs.push(["spec", "স্পেসিফিকেশন", `<table class="bp-spec">${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[2] ? r[1] : esc(r[1])}</td></tr>`).join("")}</table>`]);
