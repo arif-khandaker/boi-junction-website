@@ -1841,6 +1841,7 @@ const cartSets = () => SETS.map((st) => ({ st, k: setCount(st) })).filter((x) =>
 const cartSetDiscount = () => cartSets().reduce((n, x) => n + x.k * (setSum(x.st) - x.st.price), 0);
 const FREE_DELIVERY_MIN = 3000; /* এই টাকার বই কিনলে ডেলিভারি ফ্রি */
 const cartFreeDelivery = () => cartSets().length > 0 || cartTotal() >= FREE_DELIVERY_MIN;
+const deliveryFee = () => (cartFreeDelivery() ? 0 : cartForm.area === "ঢাকার বাইরে" ? 90 : 50);
 const cartFreeReason = () => (cartSets().length > 0 ? "সেট অফারে" : `${taka(FREE_DELIVERY_MIN)}-এর বই কেনায়`);
 function cartFreeBar() {
   const t = cartTotal();
@@ -1866,6 +1867,7 @@ function orderSnap(ref) {
     phone: (cartForm.phone || "").trim(),
     address: (cartForm.address || "").trim(),
     area: cartForm.area || "",
+    pay: cartForm.payMode === "cod" ? "cod" : "now",
     total: cartTotal(),
     items: cart.map((x) => { const b = bookBySlug(x.slug) || {}; return { slug: b.slug || x.slug, title: b.title || "", cover: b.cover || "", qty: x.qty, price: priceOf(b) }; }).filter((x) => x.title),
   };
@@ -1873,17 +1875,18 @@ function orderSnap(ref) {
 const newOrderRef = () => "BJ-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "0");
 let cartStep = "cart";
 let orderSending = false;
-const cartForm = { name: "", phone: "", address: "", area: "ঢাকার ভেতরে", note: "", signName: "", signMsg: "", gift: false, giftTo: "", giftCard: "", method: PAY.methods[0], trx: "" };
+const cartForm = { name: "", phone: "", address: "", area: "ঢাকার ভেতরে", note: "", signName: "", signMsg: "", gift: false, giftTo: "", giftCard: "", method: PAY.methods[0], trx: "", payMode: "cod" };
 
 /* ফিরতি পাঠকের জন্য: নাম, মোবাইল, ঠিকানা, এলাকা ও পেমেন্ট মাধ্যম এই ফোনেই সংরক্ষিত থাকে */
 const BUYER_KEY = "ak-buyer-v1";
-const BUYER_FIELDS = ["name", "phone", "address", "area", "method"];
+const BUYER_FIELDS = ["name", "phone", "address", "area", "method", "payMode"];
 let buyerSaved = false;
 try {
   const sv = JSON.parse(localStorage.getItem(BUYER_KEY) || "null");
   if (sv && typeof sv === "object") {
     BUYER_FIELDS.forEach((k) => { if (typeof sv[k] === "string" && sv[k]) cartForm[k] = sv[k].slice(0, 400); });
     if (!PAY.methods.includes(cartForm.method)) cartForm.method = PAY.methods[0];
+    if (cartForm.payMode !== "now" && cartForm.payMode !== "cod") cartForm.payMode = "cod";
     buyerSaved = !!(cartForm.name || cartForm.phone || cartForm.address);
   }
 } catch (e) {}
@@ -1896,7 +1899,7 @@ function saveBuyer() {
 }
 function forgetBuyer() {
   try { localStorage.removeItem(BUYER_KEY); } catch (e) {}
-  cartForm.name = ""; cartForm.phone = ""; cartForm.address = ""; cartForm.area = "ঢাকার ভেতরে"; cartForm.method = PAY.methods[0];
+  cartForm.name = ""; cartForm.phone = ""; cartForm.address = ""; cartForm.area = "ঢাকার ভেতরে"; cartForm.method = PAY.methods[0]; cartForm.payMode = "cod";
   buyerSaved = false;
 }
 
@@ -1949,8 +1952,9 @@ function cartOrderMessage() {
     `মোবাইল: ${cartForm.phone.trim()}`,
     `ঠিকানা: ${cartForm.address.trim()}`,
     `এলাকা: ${cartForm.area}`,
-    `পেমেন্ট মাধ্যম: ${cartForm.method}`,
-    `লেনদেন আইডি (TrxID): ${cartForm.trx.replace(/\s/g, "")}`,
+    ...(cartForm.payMode === "cod"
+      ? [`পেমেন্ট: ক্যাশ অন ডেলিভারি — বই হাতে পেয়ে ${taka(cartTotal() + deliveryFee())} দেবেন (বই ${taka(cartTotal())} + ডেলিভারি ${deliveryFee() ? taka(deliveryFee()) : "ফ্রি"})`]
+      : [`পেমেন্ট মাধ্যম: ${cartForm.method}`, `লেনদেন আইডি (TrxID): ${cartForm.trx.replace(/\s/g, "")}`]),
     ...(cartForm.gift ? ["🎁 এটি উপহার হিসেবে পাঠানো হবে", `উপহার যাঁকে দেওয়া হচ্ছে: ${cartForm.giftTo.trim() || "(নাম দেননি)"}`, ...(cartForm.giftCard.trim() ? [`উপহারের কার্ডে লেখা বার্তা: ${cartForm.giftCard.trim()}`] : []), "দাম বইয়ের গায়ে/প্যাকেটে না রাখার অনুরোধ"] : []),
     ...(cartForm.signName.trim() ? [`স্বাক্ষর যার নামে: ${cartForm.signName.trim()}`] : []),
     ...(cartForm.signMsg.trim() ? [`বইয়ে লিখে দেওয়ার বার্তা: ${cartForm.signMsg.trim()}`] : []),
@@ -2056,7 +2060,23 @@ function renderCart() {
     kicker.textContent = "ধাপ ৩ / ৩";
     title.textContent = "পেমেন্ট ও অর্ডার";
     meta.textContent = `বইয়ের মোট দাম ${taka(total)}`;
+    const cod = cartForm.payMode === "cod";
+    const fee = deliveryFee();
     body.innerHTML = `
+      <fieldset class="pay-mode">
+        <legend>কীভাবে পেমেন্ট করবেন?</legend>
+        <label class="pay-opt${cod ? " is-on" : ""}"><input type="radio" name="cf-paymode" value="cod"${cod ? " checked" : ""}>
+          <span><strong>বই হাতে পেয়ে পেমেন্ট</strong><small>ক্যাশ অন ডেলিভারি — আগে কিছু পাঠাতে হবে না</small></span></label>
+        <label class="pay-opt${cod ? "" : " is-on"}"><input type="radio" name="cf-paymode" value="now"${cod ? "" : " checked"}>
+          <span><strong>এখনই পেমেন্ট</strong><small>${esc(PAY.methods.join(" · "))} — টাকা পাঠিয়ে TrxID দিন</small></span></label>
+      </fieldset>
+      ${cod ? `
+      <div class="pay-sum">
+        <p><span>বইয়ের দাম</span><b>${taka(total)}</b></p>
+        <p><span>ডেলিভারি (${esc(cartForm.area)})</span><b>${fee ? taka(fee) : "ফ্রি"}</b></p>
+        <p class="pay-sum-total"><span>বই হাতে পেয়ে দেবেন</span><b>${taka(total + fee)}</b></p>
+      </div>
+      <p class="cart-note">আপনার ঠিকানায় বই পৌঁছালে ডেলিভারি ম্যানকে টাকা দিন। অর্ডার নিশ্চিত করতে আমরা মোবাইলে ফোন বা WhatsApp-এ যোগাযোগ করতে পারি।</p>` : `
       <div class="pay-box">
         <p class="pay-label">${esc(PAY.methods.join(" · "))} — একই নম্বর</p>
         <p class="pay-number">${esc(PAY.number)}</p>
@@ -2070,7 +2090,7 @@ function renderCart() {
         </fieldset>
         <label>লেনদেন আইডি (TrxID) <small>— বাধ্যতামূলক, টাকা পাঠানোর পর লিখুন</small><input id="cf-trx" required autocapitalize="characters" value="${esc(cartForm.trx)}" placeholder="যেমন: 9AB3C4D5EF"></label>
       </div>
-      <p class="cart-note">ডেলিভারি খরচ বইয়ের দামের সাথে যোগ হবে। আগে টাকা পাঠিয়ে লেনদেন আইডি (TrxID) লিখুন; আইডি ছাড়া অর্ডার পাঠানো যাবে না। বইয়ের দামের সাথে ডেলিভারি খরচ যোগ করে টাকা পাঠাবেন; ঠিক অঙ্ক না জানলে আগে WhatsApp-এ জেনে নিন।${SITE.orderFormKey ? " আপনার অর্ডারের তথ্য ইমেইলের মাধ্যমে লেখকের কাছে পৌঁছায়।" : ""}</p>`;
+      <p class="cart-note">ডেলিভারি খরচ বইয়ের দামের সাথে যোগ হবে। আগে টাকা পাঠিয়ে লেনদেন আইডি (TrxID) লিখুন; আইডি ছাড়া অর্ডার পাঠানো যাবে না। বইয়ের দামের সাথে ডেলিভারি খরচ যোগ করে টাকা পাঠাবেন; ঠিক অঙ্ক না জানলে আগে WhatsApp-এ জেনে নিন।${SITE.orderFormKey ? " আপনার অর্ডারের তথ্য ইমেইলের মাধ্যমে লেখকের কাছে পৌঁছায়।" : ""}</p>`}`;
     actions.innerHTML =
       (SITE.orderFormKey
         ? `<button class="btn btn-gold" data-cart-act="send-site"${orderSending ? " disabled" : ""}>${orderSending ? "পাঠানো হচ্ছে…" : "অর্ডার পাঠান"}</button>` +
@@ -2114,7 +2134,7 @@ function cartAction(act, slug) {
     const fb = () => { const t = document.createElement("textarea"); t.value = PAY.number; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { toast(PAY.number); } t.remove(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PAY.number).then(done, fb); else fb();
     return;
-  } else if ((act === "send-site" || act === "send") && cart.length && !trxOk()) {
+  } else if ((act === "send-site" || act === "send") && cart.length && cartForm.payMode !== "cod" && !trxOk()) {
     toast("আগে টাকা পাঠিয়ে সঠিক লেনদেন আইডি (TrxID) লিখুন");
     const f = document.getElementById("cf-trx"); if (f) f.focus();
     return;
@@ -2176,6 +2196,7 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("change", (e) => {
+  if (e.target.name === "cf-paymode" && modal.classList.contains("is-cart")) { cartForm.payMode = e.target.value === "now" ? "now" : "cod"; saveBuyer(); renderCart(); return; }
   if (e.target.id === "cf-gift" && modal.classList.contains("is-cart")) { cartForm.gift = e.target.checked; renderCart(); }
 });
 

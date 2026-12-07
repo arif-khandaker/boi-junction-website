@@ -40,12 +40,19 @@
       var fs = b.fs, db = b.db;
       var items = (snap.items || []).slice(0, 30).map(function (x) { return { slug: String(x.slug || "").slice(0, 80), title: String(x.title || "").slice(0, 120), qty: Math.max(1, Math.min(99, x.qty | 0)), price: Math.max(0, x.price | 0) }; });
       if (!items.length) return;
-      await fs.setDoc(fs.doc(db, "orders", snap.ref), {
+      var rec = {
         ref: snap.ref, name: String(snap.name || "").slice(0, 80), phone: String(snap.phone || "").slice(0, 20),
         address: String(snap.address || "").slice(0, 400), area: String(snap.area || "").slice(0, 30),
         items: items, total: Math.max(0, Math.round(snap.total || 0)), method: method === "whatsapp" ? "whatsapp" : "site",
         status: "new", createdAt: fs.serverTimestamp()
-      });
+      };
+      if (snap.pay === "cod") {
+        /* ক্যাশ অন ডেলিভারি চিহ্ন: নিয়মে (rules) 'pay' না থাকলে চিহ্ন ছাড়াই অর্ডার সেভ হয় */
+        try { await fs.setDoc(fs.doc(db, "orders", snap.ref), Object.assign({ pay: "cod" }, rec)); }
+        catch (e1) { await fs.setDoc(fs.doc(db, "orders", snap.ref), rec); }
+      } else {
+        await fs.setDoc(fs.doc(db, "orders", snap.ref), rec);
+      }
       await fs.setDoc(fs.doc(db, "orderStatus", snap.ref), { status: "new", updatedAt: fs.serverTimestamp() });
       done(await bumpPassenger(fs, db, snap.ref));
     } catch (e) { /* চুপচাপ — অর্ডার ইমেইল/WhatsApp-এ ঠিকই গেছে */ }

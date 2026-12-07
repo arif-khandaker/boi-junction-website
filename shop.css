@@ -760,3 +760,16 @@ picture{display:contents}
 .book .btn, .book-actions .btn { min-height: 36px; padding: 4px 10px; font-size: 13.5px; }
 .book.tk, .book { padding-bottom: 10px; }
 .book .book-actions { gap: 4px; }
+
+/* ---- পেমেন্ট বাছাই: ক্যাশ অন ডেলিভারি / এখনই পেমেন্ট ---- */
+.pay-mode { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.pay-mode legend { font-weight: 700; margin-bottom: 6px; color: var(--rk-text); }
+.pay-opt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--rk-line); border-radius: 12px; background: #fff; cursor: pointer; }
+.pay-opt.is-on { border-color: var(--rk-blue); background: #f2f6fd; }
+.pay-opt input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--rk-blue); flex: none; }
+.pay-opt strong { display: block; font-size: 16px; color: var(--rk-text); }
+.pay-opt small { display: block; color: var(--rk-muted); font-size: 13.5px; line-height: 1.5; margin-top: 2px; }
+.pay-sum { border: 1px solid var(--rk-line); border-radius: 12px; padding: 6px 14px; margin: 4px 0 8px; background: #fff; }
+.pay-sum p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rk-line); color: var(--rk-text); }
+.pay-sum p:last-child { border-bottom: 0; }
+.pay-sum-total b { font-size: 20px; }
