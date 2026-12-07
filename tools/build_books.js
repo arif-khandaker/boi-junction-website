@@ -59,20 +59,24 @@ const bySlug = (sl) => physical.find((x) => x.slug === sl);
 
 /* রিভিউর পাশের "একসাথে কিনুন" বাক্স: এই বই + একই ধরনের আরও ২টি (ছাড় ছাড়া, যোগফল) এবং বিশেষ সেট (SETS থেকে) */
 /* "একসাথে কিনুন": বাছাই করা তিন বইয়ের দল। দলের যেকোনো বইয়ের পাতায় পুরো দলটা দেখায়। */
+/* শুধু ২০২৫ ও ২০২৬ সালের দামি বই */
 const BUNDLES = {
   "dhaka-metro-ga": ["rojonigandha-resort", "choukath"],
   "akulpathar": ["ekhane-tabij-bikri-hoy", "dhaka-metro-ga"],
   "ekhane-tabij-bikri-hoy": ["akulpathar", "dhaka-metro-ga"],
-  "boro-bhai": ["jonomvor", "nira"],
+  "boro-bhai": ["chandramallika", "ajmeri"],
   "rojonigandha-resort": ["bedona-ronger-bari", "asman-jominer-upakhyan"],
   "asman-jominer-upakhyan": ["rojonigandha-resort", "bedona-ronger-bari"],
   "bedona-ronger-bari": ["rojonigandha-resort", "asman-jominer-upakhyan"],
-  "ajmeri": ["gulshan", "nira"],
-  "gulshan": ["nira", "ajmeri"],
-  "ajat": ["unamanush", "gulshan"],
-  "unamanush": ["choukath", "falguni-lane"],
-  "choukath": ["unamanush", "falguni-lane"],
-  "chandramallika": ["ajat", "gulshan"],
+  "ajmeri": ["chandramallika", "bedona-ronger-bari"],
+  "chandramallika": ["ajmeri", "ajat"],
+  "ajat": ["choukath", "falguni-lane"],
+  "choukath": ["ajat", "falguni-lane"],
+  "falguni-lane": ["ajat", "choukath"],
+  "dafon": ["choukath", "ajat"],
+  "unamanush": ["ajat", "choukath"],
+  "gulshan": ["ajmeri", "chandramallika"],
+  "nira": ["ajmeri", "chandramallika"],
 };
 function bundleOf(b) {
   const g = BUNDLES[b.slug];
