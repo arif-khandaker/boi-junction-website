@@ -85,7 +85,7 @@ function render(){
   $("list").innerHTML=rows.map(o=>{
     const d=bn(new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:false,timeZone:"Asia/Dhaka"}).format(new Date(o.t)));
     const w=wa(o);
-    return `<article class="ord" data-ref="${esc(o.id)}"><header><b>${esc(o.ref||o.id)}</b><span>${d} · ${o.method==="whatsapp"?"WhatsApp":"সাইট"}</span></header>`+
+    return `<article class="ord" data-ref="${esc(o.id)}"><header><b>${esc(o.ref||o.id)}</b><span>${d} · ${o.method==="whatsapp"?"WhatsApp":"সাইট"}${o.pay==="adv"?" · আংশিক অগ্রিম, বাকি হাতে পেয়ে":""}</span></header>`+
       `<p><b>${esc(o.name||"—")}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone||"")}</a> ${w?`· <a href="${w}" target="_blank" rel="noopener">WhatsApp-এ জানান</a>`:""}</p>`+
       `<p class="note">${esc(o.area||"")} · ${esc(o.address||"")}</p>`+
       `<ul>${(o.items||[]).map(i=>`<li>${esc(i.title)} × ${bn(Math.min(Math.max(Math.floor(Number(i.qty))||1,1),999))}</li>`).join("")}</ul>`+
@@ -114,9 +114,9 @@ function backupNag(){
 $("csv").onclick=()=>{
   try{localStorage.setItem("bj_backup",String(Date.now()));}catch(e){}
   setTimeout(backupNag,50);
-  const cols=["ref","date","name","phone","area","address","items","total","method","status"];
+  const cols=["ref","date","name","phone","area","address","items","total","method","pay","status"];
   const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
-  const lines=[cols.join(",")].concat(ORD.map(o=>[o.ref,new Date(o.t).toISOString(),o.name,o.phone,o.area,o.address,(o.items||[]).map(i=>i.title+" x"+i.qty).join("; "),o.total,o.method,o.status].map(q).join(",")));
+  const lines=[cols.join(",")].concat(ORD.map(o=>[o.ref,new Date(o.t).toISOString(),o.name,o.phone,o.area,o.address,(o.items||[]).map(i=>i.title+" x"+i.qty).join("; "),o.total,o.method,o.pay||"",o.status].map(q).join(",")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\n")],{type:"text/csv;charset=utf-8"}));a.download="boi-junction-orders.csv";a.click();
 };
 

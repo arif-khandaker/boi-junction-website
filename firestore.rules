@@ -39,10 +39,11 @@ service cloud.firestore {
     match /orders/{ref} {
       allow read: if isAdmin();
       allow create: if ref.matches('^(BJ|AK)-[0-9]{6}-[0-9A-Z]{4}$')
-                    && request.resource.data.keys().hasOnly(['ref','name','phone','address','area','items','total','method','status','createdAt'])
+                    && request.resource.data.keys().hasOnly(['ref','name','phone','address','area','items','total','method','status','createdAt','pay'])
                     && request.resource.data.ref == ref
                     && request.resource.data.status == 'new'
                     && request.resource.data.method in ['site','whatsapp']
+                    && (!('pay' in request.resource.data) || request.resource.data.pay in ['adv','cod'])
                     && request.resource.data.name is string && request.resource.data.name.size() <= 80
                     && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
                     && request.resource.data.address is string && request.resource.data.address.size() <= 400
