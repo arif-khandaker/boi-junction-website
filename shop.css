@@ -803,3 +803,5 @@ body.ih-on{padding-top:46px}
 
 /* ডাকপিয়ন কার্ডে "ঢাকার ভেতরে/বাইরে" লেখা সাদা জমিতে ফিকে দেখাত: গাঢ় করা হলো */
 .bj-post-card strong { color: var(--rk-blue) !important; }
+
+.bj-start-pre { margin: -2px 0 8px; color: #b45309; font-size: 13px; font-weight: 700; line-height: 1.3; }

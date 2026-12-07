@@ -2449,6 +2449,7 @@ renderBooks();
       <h3>${esc(b.title)}</h3>
       <p class="bj-start-genre">${esc(b.genre || "")}</p>
       <p class="bj-start-price">${esc(b.price || "")}</p>
+      ${b.preorder ? '<p class="bj-start-pre">প্রি-অর্ডার চলছে</p>' : ""}
       <a class="bj-start-btn" href="/b/${esc(b.slug)}/">বইটি দেখুন</a>
     </article>`).join("");
   sec.hidden = false;
