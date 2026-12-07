@@ -1322,7 +1322,7 @@ const isNewBook = (b) => Boolean(b && (b.preorder || (b.year && String(b.year).i
 const coverBadge = (b) => (b && b.preorder ? '<span class="cover-badge cover-pre">প্রি অর্ডার চলছে</span>' : isNewBook(b) ? '<span class="cover-badge">নতুন</span>' : "");
 
 const orderButton = (i, label = "WhatsApp-এ অর্ডার") => BOOKS[i] && BOOKS[i].out
-  ? `<span class="btn btn-out" aria-disabled="true">স্টক আউট</span>` :
+  ? `<span class="btn btn-out" aria-disabled="true">স্টকে নেই</span>` :
   `<a href="#" class="btn btn-gold" data-wa="book" data-index="${i}">${ICONS.whatsapp} ${label}</a>`;
 const hasSynopsis = (b) => Array.isArray(b.synopsis) && b.synopsis.some(isFilled);
 const synopsisButton = (i) => hasSynopsis(BOOKS[i])
@@ -1365,12 +1365,12 @@ function renderBooks() {
     return `
     <article class="book reveal" id="book-${esc(book.slug || "n" + i)}">
       <button class="book-cover" data-open="book" data-index="${i}" aria-label="${esc(book.title)} — বিস্তারিত">
-        ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টক আউট</span>' : ""}
+        ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টকে নেই</span>' : ""}
       </button>
       <p class="book-genre">${esc(book.genre)}</p>
       <h3 class="book-title"><a class="book-title-link" href="/b/${esc(book.slug || "")}/">${esc(book.title)}</a></h3>
       <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).concat(isFilled(book.price) ? [`<span class="price">${esc(book.price)}</span>`] : []).join(" · ")}</p>
-      ${book.out ? '<p class="book-stock out">স্টক শেষ</p>' : canBuy(book) ? (book.preorder ? '<p class="book-stock pre">প্রি-অর্ডার চলছে</p>' : '<p class="book-stock">স্টকে আছে</p>') : ""}
+      ${book.out ? '<p class="book-stock out">স্টকে নেই</p>' : canBuy(book) ? (book.preorder ? '<p class="book-stock pre">প্রি অর্ডার চলছে</p>' : '<p class="book-stock">স্টকে আছে</p>') : ""}
       ${canBuy(book) ? signedBadge() : ""}
       <div class="book-actions">
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
@@ -1584,7 +1584,7 @@ function catalogAction(b) {
     const p = BOOKS.find((x) => nf(x.title) === name && canBuy(x));
     if (p) return `<button type="button" class="catalog-order catalog-buy" data-cart-add="${esc(p.slug)}">কার্টে যোগ করুন</button>`;
   }
-  if (b.out) return `<span class="catalog-order catalog-out">স্টক আউট</span>`;
+  if (b.out) return `<span class="catalog-order catalog-out">স্টকে নেই</span>`;
   return `<a href="#" class="catalog-order" data-wa="title" data-title="${esc(b.title)}">অর্ডার</a>`;
 }
 
@@ -2449,7 +2449,7 @@ renderBooks();
       <h3>${esc(b.title)}</h3>
       <p class="bj-start-genre">${esc(b.genre || "")}</p>
       <p class="bj-start-price">${esc(b.price || "")}</p>
-      ${b.preorder ? '<p class="bj-start-pre">প্রি-অর্ডার চলছে</p>' : ""}
+      ${b.preorder ? '<p class="bj-start-pre">প্রি অর্ডার চলছে</p>' : ""}
       <a class="bj-start-btn" href="/b/${esc(b.slug)}/">বইটি দেখুন</a>
     </article>`).join("");
   sec.hidden = false;

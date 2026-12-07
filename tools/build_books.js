@@ -145,8 +145,8 @@ function page(b) {
     ["নাম", b.title], ["ধরন", b.genre + (b.ebook ? " · ইবুক" : "")], ["লেখক", `<a href="${AUTHOR_SITE}/" rel="noopener">${AUTHOR}</a>`, 1],
     b.publisher && ["প্রকাশনী", b.publisher], b.year && ["প্রকাশকাল", b.year], b.pages && ["পৃষ্ঠা", b.pages], b.price && ["মূল্য", b.price],
   ].filter(Boolean);
-  const pill = b.ebook ? `<span class="bp-pill eb">ইবুক</span>` : b.out ? `<span class="bp-pill out">স্টক আউট</span>` : b.preorder ? `<span class="bp-pill pre">প্রি অর্ডার চলছে</span>` : `<span class="bp-pill in">ইন স্টক</span>`;
-  const hurry = canBuy && !b.preorder ? `<p class="bp-hurry">* স্টক আউট হওয়ার আগেই অর্ডার করুন</p>` : b.out ? `<p class="bp-hurry">এই বইটি এখন স্টক আউট। নতুন কপি এলে জানতে WhatsApp-এ লিখুন।</p>` : b.preorder ? `<p class="bp-hurry">* এখনই প্রি অর্ডার করে লেখকের স্বাক্ষরসহ কপি নিশ্চিত করুন</p>` : "";
+  const pill = b.ebook ? `<span class="bp-pill eb">ইবুক</span>` : b.out ? `<span class="bp-pill out">স্টকে নেই</span>` : b.preorder ? `<span class="bp-pill pre">প্রি অর্ডার চলছে</span>` : `<span class="bp-pill in">স্টকে আছে</span>`;
+  const hurry = canBuy && !b.preorder ? `<p class="bp-hurry">* স্টক আউট হওয়ার আগেই অর্ডার করুন</p>` : b.out ? `<p class="bp-hurry">এই বইটি এখন স্টকে নেই। নতুন কপি এলে জানতে WhatsApp-এ লিখুন।</p>` : b.preorder ? `<p class="bp-hurry">* এখনই প্রি অর্ডার করে লেখকের স্বাক্ষরসহ কপি নিশ্চিত করুন</p>` : "";
   const ship = canBuy ? `<div class="bp-ship"><h3>${ICON.truck} সম্ভাব্য ডেলিভারি</h3>${b.preorder ? "<p>প্রি অর্ডার করা বই হাতে এলেই আপনার ঠিকানায় পাঠানো হবে।</p>" : `<p id="bp-dates">ঢাকার ভেতরে ২৪ ঘণ্টায় এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টার মধ্যে পৌঁছাবে, ইনশাআল্লাহ।</p>`}<hr><p class="g">ডেলিভারি চার্জ: ঢাকার ভেতরে ৫০ টাকা, ঢাকার বাইরে ৯০ টাকা</p><p class="g2">পেমেন্ট: ডেলিভারি চার্জ আগে (বিকাশ, নগদ বা রকেটে), বইয়ের দাম হাতে পেয়ে · ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি</p></div>` : "";
   const tabs = [];
   if (syn.length) tabs.push(["syn", "সারসংক্ষেপ", `<div class="bp-clamp" id="bp-clamp">${syn.map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div><button type="button" class="bp-more" id="bp-more">আরও পড়ুন</button>`]);
@@ -251,7 +251,7 @@ const BASE_STYLE = fs.readFileSync(path.join(__dirname, "legacy-style.html"), "u
     { "@context": "https://schema.org", "@type": "Person", name: AUTHOR, alternateName: "Arif Khandaker", url: AUTHOR_SITE, jobTitle: "লেখক ও রেডিও জকি", sameAs: [AUTHOR_SITE] },
     { "@context": "https://schema.org", "@type": "ItemList", name: AUTHOR + "-এর সব বই", itemListElement: printed.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/b/${b.slug}/`, name: b.title })) },
   ];
-  const card = (b) => `<a class="lb" href="/b/${b.slug}/">${pic(b.cover, `alt="${esc(b.title)} — ${AUTHOR}" loading="lazy" width="150" height="225"`)}<b>${esc(b.title)}</b><small>${b.out ? "স্টক আউট" : esc(b.price || "")}</small></a>`;
+  const card = (b) => `<a class="lb" href="/b/${b.slug}/">${pic(b.cover, `alt="${esc(b.title)} — ${AUTHOR}" loading="lazy" width="150" height="225"`)}<b>${esc(b.title)}</b><small>${b.out ? "স্টকে নেই" : esc(b.price || "")}</small></a>`;
   const html = `<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
