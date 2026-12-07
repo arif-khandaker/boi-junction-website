@@ -47,7 +47,7 @@ function related(b) {
   const rest = pool.filter((x) => x.genre !== b.genre);
   const idx = all.findIndex((x) => x.slug === b.slug);
   const rot = (arr) => arr.slice(idx % Math.max(arr.length, 1)).concat(arr.slice(0, idx % Math.max(arr.length, 1)));
-  return [...rot(same), ...rot(rest)].slice(0, 4);
+  return [...rot(same), ...rot(rest)].slice(0, 8);
 }
 
 const bnum = (t) => String(t).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
@@ -201,7 +201,7 @@ ${ship}
 ${bundleBox(b)}
 ${setBoxes(b)}
 ${reviewSection(b)}
-<section class="bp-sec"><h2>${rel.length && rel.every((x) => x.genre === b.genre) ? "একই ধরনের আরও বই" : "আরও বই"}</h2>
+<section class="bp-sec"><h2>${AUTHOR}-এর আরও বই</h2>
 <div class="bp-rel">${rel.map((x) => `<a href="/b/${x.slug}/">${pic(x.cover, `alt="${esc(x.title)}" loading="lazy"`)}<b>${esc(x.title)}</b><small>${esc(x.genre)}${buyable(x) ? " · " + taka(num(x.price)) : ""}</small></a>`).join("")}</div></section>
 </main>
 <footer class="bp-foot">© বই জংশন (Boi Junction)। সর্বস্বত্ব সংরক্ষিত। · লেখক: <a href="${AUTHOR_SITE}/" rel="noopener">${AUTHOR}</a> · <a href="/#books">সব বই</a></footer>
