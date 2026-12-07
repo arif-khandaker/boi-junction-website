@@ -59,16 +59,25 @@ const bySlug = (sl) => physical.find((x) => x.slug === sl);
 
 /* রিভিউর পাশের "একসাথে কিনুন" বাক্স: এই বই + একই ধরনের আরও ২টি (ছাড় ছাড়া, যোগফল) এবং বিশেষ সেট (SETS থেকে) */
 /* "একসাথে কিনুন": বাছাই করা তিন বইয়ের দল। দলের যেকোনো বইয়ের পাতায় পুরো দলটা দেখায়। */
-const BUNDLES = [
-  ["rojonigandha-resort", "bedona-ronger-bari", "asman-jominer-upakhyan"],
-  ["ekhane-tabij-bikri-hoy", "akulpathar", "dhaka-metro-ga"],
-  ["choukath", "falguni-lane", "unamanush"],
-  ["chandramallika", "ajat", "gulshan"],
-];
+const BUNDLES = {
+  "dhaka-metro-ga": ["rojonigandha-resort", "choukath"],
+  "akulpathar": ["ekhane-tabij-bikri-hoy", "banalata-sen"],
+  "ekhane-tabij-bikri-hoy": ["akulpathar", "rajdhani"],
+  "boro-bhai": ["nagardola", "gangajamuna"],
+  "rojonigandha-resort": ["bedona-ronger-bari", "asman-jominer-upakhyan"],
+  "asman-jominer-upakhyan": ["rojonigandha-resort", "bedona-ronger-bari"],
+  "bedona-ronger-bari": ["rojonigandha-resort", "asman-jominer-upakhyan"],
+  "ajmeri": ["gulshan", "nira"],
+  "gulshan": ["nira", "ajmeri"],
+  "ajat": ["unamanush", "nil-manush"],
+  "unamanush": ["choukath", "falguni-lane"],
+  "choukath": ["unamanush", "falguni-lane"],
+  "chandramallika": ["ajat", "gulshan"],
+};
 function bundleOf(b) {
-  const g = BUNDLES.find((x) => x.includes(b.slug));
+  const g = BUNDLES[b.slug];
   if (g) {
-    const bs = [b.slug, ...g.filter((s) => s !== b.slug)].map(bySlug).filter(Boolean);
+    const bs = [b.slug, ...g].map(bySlug).filter(Boolean);
     if (bs.length >= 2) return bs;
   }
   const pool = physical.filter((x) => x.slug !== b.slug && x.cover);
