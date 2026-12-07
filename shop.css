@@ -782,3 +782,16 @@ picture{display:contents}
   .modal.is-cart .modal-close { position: sticky; top: 0; float: right; z-index: 3; margin: 0 0 4px 8px; }
   .modal.is-cart .modal-title { font-size: 26px; }
 }
+
+/* হোমে "কোন বই দিয়ে শুরু করবেন" */
+.bj-start { max-width: 1100px; margin: 22px auto 6px; padding: 0 16px; }
+.bj-start h2 { font-family: var(--font-body); font-size: 22px; color: var(--rk-text); margin: 0 0 4px; }
+.bj-start-sub { color: var(--rk-muted); margin: 0 0 14px; font-size: 15px; }
+.bj-start-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.bj-start-card { background: #fff; border: 1px solid var(--rk-line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.bj-start-mood { color: var(--rk-blue); font-weight: 700; font-size: 14px; line-height: 1.45; min-height: 42px; margin: 0; }
+.bj-start-cover img { width: 96px; height: 140px; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); display: block; }
+.bj-start-card h3 { font-family: var(--font-body); font-size: 16px; margin: 4px 0 0; color: var(--rk-text); }
+.bj-start-price { margin: 0; color: var(--rk-muted); font-size: 14px; }
+.bj-start-btn { margin-top: auto; align-self: stretch; padding: 9px 10px; border-radius: 10px; background: var(--rk-blue); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
+@media (min-width: 760px) { .bj-start-grid { grid-template-columns: repeat(4, 1fr); } }
