@@ -1370,6 +1370,7 @@ function renderBooks() {
       <p class="book-genre">${esc(book.genre)}</p>
       <h3 class="book-title"><a class="book-title-link" href="/b/${esc(book.slug || "")}/">${esc(book.title)}</a></h3>
       <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).concat(isFilled(book.price) ? [`<span class="price">${esc(book.price)}</span>`] : []).join(" · ")}</p>
+      ${book.out ? '<p class="book-stock out">Out of stock</p>' : canBuy(book) ? (book.preorder ? '<p class="book-stock pre">Pre-order open</p>' : '<p class="book-stock">Product in stock</p>') : ""}
       ${canBuy(book) ? signedBadge() : ""}
       <div class="book-actions">
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
@@ -1806,7 +1807,7 @@ const taka = (n) => `${toBn(Number(n).toLocaleString("en-US"))} টাকা`;
 const bookBySlug = (slug) => BOOKS.find((b) => b.slug === slug);
 const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.1L20 8H6.3"/><circle cx="9.5" cy="19.2" r="1.3"/><circle cx="16.5" cy="19.2" r="1.3"/></svg>';
 
-const cartButton = (i, label = (BOOKS[i] && BOOKS[i].preorder ? "প্রি অর্ডার করুন" : "কার্টে যোগ করুন")) => canBuy(BOOKS[i])
+const cartButton = (i, label = "কার্টে যোগ করুন") => canBuy(BOOKS[i])
   ? `<button class="btn btn-gold" data-cart-add="${esc(BOOKS[i].slug)}">${CART_ICON} ${label}</button>` : "";
 const waOutline = (i) =>
   `<a href="#" class="btn btn-outline-gold" data-wa="book" data-index="${i}">${ICONS.whatsapp} WhatsApp-এ জিজ্ঞাসা</a>`;
