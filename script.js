@@ -2025,7 +2025,7 @@ function renderCart() {
       ${cartFreeBar()}
       <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
       ${cartSuggest()}
-      <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : "ডেলিভারি খরচ আলাদা। ঠিকানা অনুযায়ী অর্ডারের পর WhatsApp-এ জানানো হবে।"}</p>` + cartEbooksBlock();
+      <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : `ডেলিভারি: ঢাকায় ${taka(50)}, ঢাকার বাইরে ${taka(90)}। এই চার্জ এখন পাঠাতে হবে, বইয়ের দাম বই হাতে পেয়ে দেবেন।`}</p>` + cartEbooksBlock();
     actions.innerHTML =
       `<button class="btn btn-gold" data-cart-act="to-info">অর্ডারের তথ্য দিন →</button>` +
       `<button class="btn btn-outline-gold" data-close>আরও বই দেখুন</button>`;
@@ -2105,7 +2105,7 @@ function renderCart() {
 }
 
 function openCart() {
-  if (!cart.length) cartStep = "cart";
+  cartStep = "cart";
   openModal({ kicker: "আপনার কার্ট", title: "কার্ট", meta: "", bodyHtml: "", actionsHtml: "" });
   modal.classList.add("is-cart");
   renderCart();
