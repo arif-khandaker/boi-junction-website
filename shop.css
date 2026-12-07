@@ -796,3 +796,7 @@ picture{display:contents}
 .bj-start-price { margin: 2px 0 6px; color: var(--rk-muted); font-size: 14px; font-weight: 600; line-height: 1.3; }
 .bj-start-btn { margin-top: auto; align-self: stretch; padding: 8px; border-radius: 9px; background: var(--rk-blue); color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none; }
 @media (min-width: 760px) { .bj-start-card { flex-basis: 180px; } .bj-start-grid { padding-left: 24px; } }
+
+/* ইনস্টল হেডলাইন নামলে পাতা নিচে নামে, কিছু ঢাকে না */
+body{transition:padding-top .35s ease}
+body.ih-on{padding-top:46px}
