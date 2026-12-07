@@ -772,4 +772,5 @@ picture{display:contents}
 .pay-sum { border: 1px solid var(--rk-line); border-radius: 12px; padding: 6px 14px; margin: 4px 0 8px; background: #fff; }
 .pay-sum p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rk-line); color: var(--rk-text); }
 .pay-sum p:last-child { border-bottom: 0; }
+.pay-sum-now b { color: var(--rk-blue); }
 .pay-sum-total b { font-size: 20px; }

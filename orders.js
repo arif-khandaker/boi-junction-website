@@ -46,9 +46,9 @@
         items: items, total: Math.max(0, Math.round(snap.total || 0)), method: method === "whatsapp" ? "whatsapp" : "site",
         status: "new", createdAt: fs.serverTimestamp()
       };
-      if (snap.pay === "cod") {
+      if (snap.pay === "adv") {
         /* ক্যাশ অন ডেলিভারি চিহ্ন: নিয়মে (rules) 'pay' না থাকলে চিহ্ন ছাড়াই অর্ডার সেভ হয় */
-        try { await fs.setDoc(fs.doc(db, "orders", snap.ref), Object.assign({ pay: "cod" }, rec)); }
+        try { await fs.setDoc(fs.doc(db, "orders", snap.ref), Object.assign({ pay: "adv" }, rec)); }
         catch (e1) { await fs.setDoc(fs.doc(db, "orders", snap.ref), rec); }
       } else {
         await fs.setDoc(fs.doc(db, "orders", snap.ref), rec);

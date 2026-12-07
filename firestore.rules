@@ -43,7 +43,7 @@ service cloud.firestore {
                     && request.resource.data.ref == ref
                     && request.resource.data.status == 'new'
                     && request.resource.data.method in ['site','whatsapp']
-                    && (!('pay' in request.resource.data) || request.resource.data.pay == 'cod')
+                    && (!('pay' in request.resource.data) || request.resource.data.pay in ['adv','cod'])
                     && request.resource.data.name is string && request.resource.data.name.size() <= 80
                     && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
                     && request.resource.data.address is string && request.resource.data.address.size() <= 400
