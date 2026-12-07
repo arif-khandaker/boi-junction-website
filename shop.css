@@ -800,3 +800,6 @@ picture{display:contents}
 /* ইনস্টল হেডলাইন নামলে পাতা নিচে নামে, কিছু ঢাকে না */
 body{transition:padding-top .35s ease}
 body.ih-on{padding-top:46px}
+
+/* ডাকপিয়ন কার্ডে "ঢাকার ভেতরে/বাইরে" লেখা সাদা জমিতে ফিকে দেখাত: গাঢ় করা হলো */
+.bj-post-card strong { color: var(--rk-blue) !important; }
