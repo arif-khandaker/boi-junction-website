@@ -84,12 +84,12 @@ function bundleOf(b) {
     const bs = [b.slug, ...g].map(bySlug).filter(Boolean);
     if (bs.length >= 2) return bs;
   }
-  const pool = physical.filter((x) => x.slug !== b.slug && x.cover);
-  const same = pool.filter((x) => x.genre === b.genre);
-  const rest = pool.filter((x) => x.genre !== b.genre);
-  const idx = physical.findIndex((x) => x.slug === b.slug);
-  const rot = (arr) => { const k = idx % Math.max(arr.length, 1); return arr.slice(k).concat(arr.slice(0, k)); };
-  return [b, ...[...rot(same), ...rot(rest)].slice(0, 2)];
+  /* বাকি সব বইয়ের (ছোট ও পুরোনো) সঙ্গে দামি বই */
+  const PREM = ["dhaka-metro-ga","akulpathar","ekhane-tabij-bikri-hoy","boro-bhai","rojonigandha-resort","asman-jominer-upakhyan","chandramallika","ajmeri","bedona-ronger-bari","ajat","choukath","falguni-lane"].map(bySlug).filter((x) => x && x.slug !== b.slug);
+  const idx = Math.max(physical.findIndex((x) => x.slug === b.slug), 0);
+  const k = (idx * 2) % PREM.length;
+  const pick = [PREM[k], PREM[(k + 1) % PREM.length]];
+  return [b, ...pick];
 }
 function bundleBox(b) {
   if (b.ebook || !buyable(b)) return "";
