@@ -784,14 +784,15 @@ picture{display:contents}
 }
 
 /* হোমে "কোন বই দিয়ে শুরু করবেন" */
-.bj-start { max-width: 1100px; margin: 22px auto 6px; padding: 0 16px; }
-.bj-start h2 { font-family: var(--font-body); font-size: 22px; color: var(--rk-text); margin: 0 0 4px; }
-.bj-start-sub { color: var(--rk-muted); margin: 0 0 14px; font-size: 15px; }
-.bj-start-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.bj-start-card { background: #fff; border: 1px solid var(--rk-line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-.bj-start-mood { color: var(--rk-blue); font-weight: 700; font-size: 14px; line-height: 1.45; min-height: 42px; margin: 0; }
-.bj-start-cover img { width: 96px; height: 140px; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); display: block; }
-.bj-start-card h3 { font-family: var(--font-body); font-size: 16px; margin: 4px 0 0; color: var(--rk-text); }
-.bj-start-price { margin: 0; color: var(--rk-muted); font-size: 14px; }
-.bj-start-btn { margin-top: auto; align-self: stretch; padding: 9px 10px; border-radius: 10px; background: var(--rk-blue); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
-@media (min-width: 760px) { .bj-start-grid { grid-template-columns: repeat(4, 1fr); } }
+.bj-start { max-width: 1100px; margin: 22px auto 6px; padding: 0; }
+.bj-start h2 { font-family: var(--font-body); font-size: 22px; color: var(--rk-text); margin: 0 16px 4px; }
+.bj-start-sub { color: var(--rk-muted); margin: 0 16px 12px; font-size: 15px; }
+.bj-start-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 4px 16px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.bj-start-grid::-webkit-scrollbar { display: none; }
+.bj-start-card { flex: 0 0 62%; max-width: 230px; scroll-snap-align: start; background: #fff; border: 1px solid var(--rk-line); border-radius: 16px; padding: 14px 12px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; box-shadow: 0 8px 22px -14px rgba(16,24,40,.35); }
+.bj-start-cover img { width: 150px; height: 220px; object-fit: cover; border-radius: 8px; box-shadow: 0 12px 24px -10px rgba(0,0,0,.55); display: block; }
+.bj-start-card h3 { font-family: var(--font-body); font-size: 17px; line-height: 1.35; margin: 10px 0 0; color: var(--rk-text); }
+.bj-start-genre { margin: 0; color: var(--rk-blue); font-size: 13px; font-weight: 600; }
+.bj-start-price { margin: 0 0 6px; color: var(--rk-muted); font-size: 15px; font-weight: 600; }
+.bj-start-btn { margin-top: auto; align-self: stretch; padding: 10px; border-radius: 10px; background: var(--rk-blue); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
+@media (min-width: 760px) { .bj-start-card { flex-basis: 190px; } .bj-start-grid { padding-left: 24px; } }

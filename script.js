@@ -2436,23 +2436,18 @@ renderContact();
 renderTimeline();
 renderBooks();
 
-/* ---------- হোমে "কোন বই দিয়ে শুরু করবেন" ---------- */
+/* ---------- হোমে "কোন বই দিয়ে শুরু করবেন" (পাশে সরানো যায়) ---------- */
 (function renderStartGuide() {
-  const PICKS = [
-    ["এক নিঃশ্বাসে পড়ার মতো থ্রিলার চাই", "ekhane-tabij-bikri-hoy"],
-    ["ভালোবাসার গল্প পড়তে চাই", "krishnachura"],
-    ["পরিবার আর টিকে থাকার লড়াইয়ের গল্প", "boro-bhai"],
-    ["কবিতা ভালো লাগে", "o-mon-tomake"],
-  ];
+  const SLUGS = ["dhaka-metro-ga", "akulpathar", "ekhane-tabij-bikri-hoy", "boro-bhai", "rojonigandha-resort", "asman-jominer-upakhyan", "bedona-ronger-bari", "unamanush", "ajat"];
   const box = document.getElementById("start-grid"), sec = document.getElementById("start-guide");
   if (!box || !sec) return;
-  const items = PICKS.map(([mood, slug]) => [mood, BOOKS.find((b) => b.slug === slug)]).filter(([, b]) => b && b.cover);
-  if (items.length < 2) return;
-  box.innerHTML = items.map(([mood, b]) => `
+  const items = SLUGS.map((sl) => BOOKS.find((b) => b.slug === sl)).filter((b) => b && b.cover);
+  if (items.length < 3) return;
+  box.innerHTML = items.map((b, i) => `
     <article class="bj-start-card">
-      <p class="bj-start-mood">${esc(mood)}</p>
-      <a class="bj-start-cover" href="/b/${esc(b.slug)}/"><img src="${esc(b.cover)}" alt="${esc(b.title)} — প্রচ্ছদ" loading="lazy" decoding="async"></a>
+      <a class="bj-start-cover" href="/b/${esc(b.slug)}/" aria-label="${esc(b.title)}"><img src="${esc(b.cover)}" alt="${esc(b.title)} — প্রচ্ছদ" loading="${i < 3 ? "eager" : "lazy"}" decoding="async"></a>
       <h3>${esc(b.title)}</h3>
+      <p class="bj-start-genre">${esc(b.genre || "")}</p>
       <p class="bj-start-price">${esc(b.price || "")}</p>
       <a class="bj-start-btn" href="/b/${esc(b.slug)}/">বইটি দেখুন</a>
     </article>`).join("");
