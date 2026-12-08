@@ -7,7 +7,7 @@
   const total = BOOKS.filter((b) => b.slug).length + (typeof EBOOKS !== "undefined" ? EBOOKS.filter((b) => b.slug && b.link).length : 0);
   const ebooks = typeof EBOOKS !== "undefined" ? EBOOKS.filter((b) => b.slug && b.link).length : 0;
   const msgs = [
-    "প্রতিটি বই লেখক আরিফ খন্দকারের স্বাক্ষরসহ",
+    "প্রতিটি বই লেখক আরিফ খন্দকারের অটোগ্রাফসহ",
     "ঢাকার ভেতরে ২৪ ঘণ্টায়, ঢাকার বাইরে ৪৮ থেকে ৭২ ঘণ্টায় বই পৌঁছায়",
     "বিকাশ, নগদ বা রকেটে পেমেন্ট করুন",
     `এখন ${bn(total)}টি বই পাওয়া যাচ্ছে` + (ebooks ? `, তার মধ্যে ${bn(ebooks)}টি ইবুক` : ""),

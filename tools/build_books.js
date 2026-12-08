@@ -38,7 +38,7 @@ function desc(b) {
     const t = syn.replace(/\s+/g, " ").trim();
     return `${b.genre} · ` + (t.length > 120 ? t.slice(0, 117).replace(/\s+\S*$/, "") + "…" : t);
   }
-  return `${AUTHOR}-এর ${b.genre}${b.publisher ? " · " + b.publisher : ""}${b.price ? " · মূল্য " + b.price : ""}। ${b.ebook ? "ইবুক কিনুন।" : "লেখকের স্বাক্ষরসহ, সরাসরি অর্ডার করুন।"}`;
+  return `${AUTHOR}-এর ${b.genre}${b.publisher ? " · " + b.publisher : ""}${b.price ? " · মূল্য " + b.price : ""}। ${b.ebook ? "ইবুক কিনুন।" : "লেখকের অটোগ্রাফসহ, সরাসরি অর্ডার করুন।"}`;
 }
 
 function related(b) {
@@ -146,7 +146,7 @@ function page(b) {
     b.publisher && ["প্রকাশনী", b.publisher], b.year && ["প্রকাশকাল", b.year], b.pages && ["পৃষ্ঠা", b.pages], b.price && ["মূল্য", b.price],
   ].filter(Boolean);
   const pill = b.ebook ? `<span class="bp-pill eb">ইবুক</span>` : b.out ? `<span class="bp-pill out">স্টকে নেই</span>` : b.preorder ? `<span class="bp-pill pre">প্রি অর্ডার চলছে</span>` : `<span class="bp-pill in">স্টকে আছে</span>`;
-  const hurry = canBuy && !b.preorder ? `<p class="bp-hurry">* স্টক আউট হওয়ার আগেই অর্ডার করুন</p>` : b.out ? `<p class="bp-hurry">এই বইটি এখন স্টকে নেই। নতুন কপি এলে জানতে WhatsApp-এ লিখুন।</p>` : b.preorder ? `<p class="bp-hurry">* এখনই প্রি অর্ডার করে লেখকের স্বাক্ষরসহ কপি নিশ্চিত করুন</p>` : "";
+  const hurry = canBuy && !b.preorder ? `<p class="bp-hurry">* স্টক আউট হওয়ার আগেই অর্ডার করুন</p>` : b.out ? `<p class="bp-hurry">এই বইটি এখন স্টকে নেই। নতুন কপি এলে জানতে WhatsApp-এ লিখুন।</p>` : b.preorder ? `<p class="bp-hurry">* এখনই প্রি অর্ডার করে লেখকের অটোগ্রাফসহ কপি নিশ্চিত করুন</p>` : "";
   const ship = canBuy ? `<div class="bp-ship"><h3>${ICON.truck} সম্ভাব্য ডেলিভারি</h3>${b.preorder ? "<p>প্রি অর্ডার করা বই হাতে এলেই আপনার ঠিকানায় পাঠানো হবে।</p>" : `<p id="bp-dates">ঢাকার ভেতরে ২৪ ঘণ্টায় এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টার মধ্যে পৌঁছাবে, ইনশাআল্লাহ।</p>`}<hr><p class="g">ডেলিভারি চার্জ: ঢাকার ভেতরে ৫০ টাকা, ঢাকার বাইরে ৯০ টাকা</p><p class="g2">পেমেন্ট: ডেলিভারি চার্জ আগে (বিকাশ, নগদ বা রকেটে), বইয়ের দাম হাতে পেয়ে · ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি</p></div>` : "";
   const tabs = [];
   if (syn.length) tabs.push(["syn", "সারসংক্ষেপ", `<div class="bp-clamp" id="bp-clamp">${syn.map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div><button type="button" class="bp-more" id="bp-more">আরও পড়ুন</button>`]);
@@ -204,7 +204,7 @@ function page(b) {
 <h1>${esc(b.title)}</h1>
 <p class="bp-by">লেখক: <a href="${AUTHOR_SITE}/" rel="noopener">${AUTHOR}</a>${b.publisher ? " | " + esc(b.publisher) : ""}</p>
 <span class="bp-chip">${esc(b.genre)}${b.ebook ? " · ইবুক" : ""}</span>
-${priceN > 0 ? `<div class="bp-price"><b>${taka(priceN)}</b>${canBuy ? '<span class="bp-signed">✎ লেখকের স্বাক্ষরসহ</span>' : ""}</div>` : '<div class="bp-price"></div>'}
+${priceN > 0 ? `<div class="bp-price"><b>${taka(priceN)}</b>${canBuy ? '<span class="bp-signed">✎ লেখকের অটোগ্রাফসহ</span>' : ""}</div>` : '<div class="bp-price"></div>'}
 <div class="bp-stock">${pill}</div>
 ${hurry}
 ${ship}
@@ -256,12 +256,12 @@ const BASE_STYLE = fs.readFileSync(path.join(__dirname, "legacy-style.html"), "u
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${AUTHOR}-এর বই — সব উপন্যাস ও কাব্যগ্রন্থ কিনুন | বই জংশন</title>
-<meta name="description" content="${AUTHOR}-এর সব বই এক জায়গায়: থ্রিলার, রোমান্টিক উপন্যাস, কাব্যগ্রন্থ ও আরও। লেখকের স্বাক্ষরসহ সরাসরি অর্ডার, সারা বাংলাদেশে ডেলিভারি।">
+<meta name="description" content="${AUTHOR}-এর সব বই এক জায়গায়: থ্রিলার, রোমান্টিক উপন্যাস, কাব্যগ্রন্থ ও আরও। লেখকের অটোগ্রাফসহ সরাসরি অর্ডার, সারা বাংলাদেশে ডেলিভারি।">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#7a1f2b">
 <meta property="og:type" content="website"><meta property="og:site_name" content="বই জংশন"><meta property="og:locale" content="bn_BD">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${AUTHOR}-এর বই — বই জংশন">
-<meta property="og:description" content="${AUTHOR}-এর সব বই, লেখকের স্বাক্ষরসহ সরাসরি অর্ডার।"><meta property="og:image" content="${SITE}/boi-junction-logo.png?v=4">
+<meta property="og:description" content="${AUTHOR}-এর সব বই, লেখকের অটোগ্রাফসহ সরাসরি অর্ডার।"><meta property="og:image" content="${SITE}/boi-junction-logo.png?v=4">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="manifest" href="/manifest.webmanifest">
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
 ${BASE_STYLE}
@@ -271,7 +271,7 @@ ${BASE_STYLE}
 <header class="top"><a class="brand" href="/"><span style="color:#7a1f2b">ব</span><span style="color:#f28c1e">ই</span> <span style="color:#d92d2d">জং</span><span style="color:#111">শ</span><span style="color:#7a1f2b">ন</span><small>BOIJUNCTION.COM</small></a><a class="back" href="/#books">← দোকানে যান</a></header>
 <main>
 <h1>${AUTHOR}-এর বই</h1>
-<p class="lead">${AUTHOR} বাংলাদেশের একজন লেখক ও রেডিও জকি। থ্রিলার, রোমান্টিক উপন্যাস, ঐতিহাসিক কাহিনি ও কবিতা মিলিয়ে তাঁর বই এখানে এক জায়গায়। প্রতিটি বই লেখকের স্বাক্ষরসহ সরাসরি আপনার ঠিকানায় পৌঁছে যায়। ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি।</p>
+<p class="lead">${AUTHOR} বাংলাদেশের একজন লেখক ও রেডিও জকি। থ্রিলার, রোমান্টিক উপন্যাস, ঐতিহাসিক কাহিনি ও কবিতা মিলিয়ে তাঁর বই এখানে এক জায়গায়। প্রতিটি বই লেখকের অটোগ্রাফসহ সরাসরি আপনার ঠিকানায় পৌঁছে যায়। ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি।</p>
 ${groups.map((g) => `<h2>${esc(g)}</h2><div class="lg">${printed.filter((b) => b.genre === g).map(card).join("")}</div>`).join("\n")}
 <p style="text-align:center"><a class="btn gold" href="/#books">কার্টে নিয়ে অর্ডার করুন</a> <a class="btn" href="${AUTHOR_SITE}/" rel="noopener">লেখকের নিজস্ব সাইট</a></p>
 </main>
