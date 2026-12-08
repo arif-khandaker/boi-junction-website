@@ -165,3 +165,6 @@ body.bp a.bp-logo{color:#7a1f2b}
 .bj-wrap{position:relative;display:inline-block}
 .bp-sets .bd-covers img{width:84px;max-width:none;flex:none}
 .bp-sets li{color:#344054!important}
+
+.bp-gift{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:15px;line-height:1.4;color:var(--bp-text)}.bp-gift i{font-style:normal;font-size:24px}.bp-gift span{flex:1}.bp-gift button{flex:0 0 auto;height:38px;padding:0 14px;border-radius:8px;border:1.5px solid #6b3fa0;background:#fff;color:#6b3fa0;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+body.bp{padding-bottom:140px}

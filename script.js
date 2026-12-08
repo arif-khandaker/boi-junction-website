@@ -2023,7 +2023,14 @@ function renderCart() {
       <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
       ${cartFreeBar()}
-      <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
+      <h4 class="pay-sum-h">চেকআউট সামারি</h4>
+      <div class="pay-sum">
+        <p><span>বইয়ের দাম</span><b>${taka(total + cartSetDiscount())}</b></p>
+        ${cartSetDiscount() ? `<p class="pay-sum-save"><span>সেট ছাড়</span><b>− ${taka(cartSetDiscount())}</b></p>` : ""}
+        <p><span>ডেলিভারি চার্জ</span><b>${cartFreeDelivery() ? "ফ্রি" : "৫০–৯০ টাকা"}</b></p>
+        <p class="pay-sum-total"><span>বইয়ের মোট দাম</span><b>${taka(total)}</b></p>
+        ${cartSetDiscount() ? `<p class="pay-sum-saving"><span>আপনি সাশ্রয় করছেন</span><b>${taka(cartSetDiscount())}</b></p>` : ""}
+      </div>
       ${cartSuggest()}
       <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : `ডেলিভারি: ঢাকায় ${taka(50)}, ঢাকার বাইরে ${taka(90)}। এই চার্জ এখন পাঠাতে হবে, বইয়ের দাম বই হাতে পেয়ে দেবেন।`}</p>` + cartEbooksBlock();
     actions.innerHTML =
@@ -2075,6 +2082,7 @@ function renderCart() {
         <label class="pay-opt${adv ? "" : " is-on"}"><input type="radio" name="cf-paymode" value="now"${adv ? "" : " checked"}>
           <span><strong>পুরো টাকা এখনই</strong><small>${esc(PAY.methods.join(" · "))} — পুরো ${taka(total + fee)} পাঠিয়ে নিশ্চিন্ত থাকুন</small></span></label>
       </fieldset>
+      <h4 class="pay-sum-h">চেকআউট সামারি</h4>
       <div class="pay-sum">
         <p><span>বইয়ের দাম</span><b>${taka(total)}</b></p>
         <p><span>ডেলিভারি (${esc(cartForm.area)})</span><b>${fee ? taka(fee) : "ফ্রি"}</b></p>
@@ -2490,7 +2498,7 @@ window.addEventListener("hashchange", openFromHash);
 
 setTimeout(openFromHash, 400);
 /* বইয়ের পাতা থেকে "কার্টে নিন" চাপলে /?cart=1 এ এসে কার্ট খোলে */
-if (/[?&]cart=1/.test(location.search)) setTimeout(() => { if (cartCount() > 0) { cartStep = "cart"; openCart(); } }, 700);
+if (/[?&]cart=1/.test(location.search)) setTimeout(() => { if (cartCount() > 0) { if (/[?&]gift=1/.test(location.search)) cartForm.gift = true; cartStep = "cart"; openCart(); } }, 700);
 
 const yearEl = $("#year");
 if (yearEl) yearEl.textContent = toBn(new Date().getFullYear());
