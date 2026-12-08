@@ -24,7 +24,7 @@
     var s = document.createElement("style"); s.id = "rk-css"; s.textContent = CSS; document.head.appendChild(s);
   }
   var TRUCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>';
-  var SHIP = '<div class="rk-ship">' + TRUCK + '<div><b>সম্ভাব্য ডেলিভারি</b>ঢাকার ভেতরে ২৪ ঘণ্টায় (৫০ টাকা), ঢাকার বাইরে ৪৮–৭২ ঘণ্টায় (৯০ টাকা)।<em>পেমেন্ট: বিকাশ, নগদ বা রকেটে</em></div></div>';
+  var SHIP = '<div class="rk-ship">' + TRUCK + '<div><b>সম্ভাব্য ডেলিভারি</b>ঢাকার ভেতরে ২৪ ঘণ্টায়, ঢাকার বাইরে ৪৮–৭২ ঘণ্টায়। ডেলিভারি চার্জ সারা দেশে ৭৫ টাকা।<em>পেমেন্ট: বিকাশ, নগদ বা রকেটে</em></div></div>';
   function html(b, o) {
     o = o || {}; css();
     var syn = (b.synopsis || []).filter(function (t) { return t && String(t).trim(); });

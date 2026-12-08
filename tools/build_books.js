@@ -20,7 +20,7 @@ const SITE = "https://boijunction.com";
 const AUTHOR_SITE = "https://arifkhandaker.com";
 const pic = (c, attrs) => /\.jpg$/i.test(c) ? `<picture><source srcset="/${esc(c.replace(/\.jpg$/i, ".webp"))}" type="image/webp"><img src="/${esc(c)}" ${attrs}></picture>` : `<img src="/${esc(c)}" ${attrs}>`;
 const V = "20261126m";
-const V2 = "20261209g"; /* book-page.css/js বদলালে এটা বদলান */
+const V2 = "20261209h"; /* book-page.css/js বদলালে এটা বদলান */
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const en = (t) => String(t || "").replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
 const num = (t) => { const n = parseInt(en(t).replace(/[^0-9]/g, ""), 10); return Number.isFinite(n) ? n : 0; };
@@ -147,7 +147,7 @@ function page(b) {
   ].filter(Boolean);
   const pill = b.ebook ? `<span class="bp-pill eb">ইবুক</span>` : b.out ? `<span class="bp-pill out">স্টকে নেই</span>` : b.preorder ? `<span class="bp-pill pre">প্রি অর্ডার চলছে</span>` : `<span class="bp-pill in">স্টকে আছে</span>`;
   const hurry = canBuy && !b.preorder ? `<p class="bp-hurry">* স্টক আউট হওয়ার আগেই অর্ডার করুন</p>` : b.out ? `<p class="bp-hurry">এই বইটি এখন স্টকে নেই। নতুন কপি এলে জানতে WhatsApp-এ লিখুন।</p>` : b.preorder ? `<p class="bp-hurry">* এখনই প্রি অর্ডার করে লেখকের অটোগ্রাফসহ কপি নিশ্চিত করুন</p>` : "";
-  const ship = canBuy ? `<div class="bp-ship"><h3>${ICON.truck} সম্ভাব্য ডেলিভারি</h3>${b.preorder ? "<p>প্রি অর্ডার করা বই হাতে এলেই আপনার ঠিকানায় পাঠানো হবে।</p>" : `<p id="bp-dates">ঢাকার ভেতরে ২৪ ঘণ্টায় এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টার মধ্যে পৌঁছাবে, ইনশাআল্লাহ।</p>`}<hr><p class="g">ডেলিভারি চার্জ: ঢাকার ভেতরে ৫০ টাকা, ঢাকার বাইরে ৯০ টাকা</p><p class="g2">পেমেন্ট: ডেলিভারি চার্জ আগে (বিকাশ, নগদ বা রকেটে), বইয়ের দাম হাতে পেয়ে · ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি</p></div>` : "";
+  const ship = canBuy ? `<div class="bp-ship"><h3>${ICON.truck} সম্ভাব্য ডেলিভারি</h3>${b.preorder ? "<p>প্রি অর্ডার করা বই হাতে এলেই আপনার ঠিকানায় পাঠানো হবে।</p>" : `<p id="bp-dates">ঢাকার ভেতরে ২৪ ঘণ্টায় এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টার মধ্যে পৌঁছাবে, ইনশাআল্লাহ।</p>`}<hr><p class="g">ডেলিভারি চার্জ: সারা দেশে ৭৫ টাকা</p><p class="g2">পেমেন্ট: ডেলিভারি চার্জ আগে (বিকাশ, নগদ বা রকেটে), বইয়ের দাম হাতে পেয়ে · ৩,০০০ টাকার বই কিনলে ডেলিভারি ফ্রি</p></div>` : "";
   const tabs = [];
   if (syn.length) tabs.push(["syn", "সারসংক্ষেপ", `<div class="bp-clamp" id="bp-clamp">${syn.map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div><button type="button" class="bp-more" id="bp-more">আরও পড়ুন</button>`]);
   tabs.push(["spec", "স্পেসিফিকেশন", `<table class="bp-spec">${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[2] ? r[1] : esc(r[1])}</td></tr>`).join("")}</table>`]);

@@ -1841,7 +1841,7 @@ const cartSets = () => SETS.map((st) => ({ st, k: setCount(st) })).filter((x) =>
 const cartSetDiscount = () => cartSets().reduce((n, x) => n + x.k * (setSum(x.st) - x.st.price), 0);
 const FREE_DELIVERY_MIN = 3000; /* এই টাকার বই কিনলে ডেলিভারি ফ্রি */
 const cartFreeDelivery = () => cartSets().length > 0 || cartTotal() >= FREE_DELIVERY_MIN;
-const deliveryFee = () => (cartFreeDelivery() ? 0 : cartForm.area === "ঢাকার বাইরে" ? 90 : 50);
+const deliveryFee = () => (cartFreeDelivery() ? 0 : 75);
 const BOOKING_FEE = 100; /* ফ্রি ডেলিভারির অর্ডারে অগ্রিম বুকিং চার্জ; পরে বইয়ের দাম থেকে বাদ যায় */
 const advAmount = () => (cartForm.payMode === "now" ? cartTotal() + deliveryFee() : deliveryFee() > 0 ? deliveryFee() : Math.min(BOOKING_FEE, cartTotal()));
 const advIsBooking = () => deliveryFee() === 0;
@@ -2027,12 +2027,12 @@ function renderCart() {
       <div class="pay-sum">
         <p><span>বইয়ের দাম</span><b>${taka(total + cartSetDiscount())}</b></p>
         ${cartSetDiscount() ? `<p class="pay-sum-save"><span>সেট ছাড়</span><b>− ${taka(cartSetDiscount())}</b></p>` : ""}
-        <p><span>ডেলিভারি চার্জ</span><b>${cartFreeDelivery() ? "ফ্রি" : "৫০–৯০ টাকা"}</b></p>
+        <p><span>ডেলিভারি চার্জ</span><b>${cartFreeDelivery() ? "ফ্রি" : "৭৫ টাকা"}</b></p>
         <p class="pay-sum-total"><span>বইয়ের মোট দাম</span><b>${taka(total)}</b></p>
         ${cartSetDiscount() ? `<p class="pay-sum-saving"><span>আপনি সাশ্রয় করছেন</span><b>${taka(cartSetDiscount())}</b></p>` : ""}
       </div>
       ${cartSuggest()}
-      <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : `ডেলিভারি: ঢাকায় ${taka(50)}, ঢাকার বাইরে ${taka(90)}। এই চার্জ এখন পাঠাতে হবে, বইয়ের দাম বই হাতে পেয়ে দেবেন।`}</p>` + cartEbooksBlock();
+      <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : `ডেলিভারি: সারা দেশে ${taka(75)}। এই চার্জ এখন পাঠাতে হবে, বইয়ের দাম বই হাতে পেয়ে দেবেন।`}</p>` + cartEbooksBlock();
     actions.innerHTML =
       `<button class="btn btn-gold" data-cart-act="to-info">অর্ডারের তথ্য দিন →</button>` +
       `<button class="btn btn-outline-gold" data-close>আরও বই দেখুন</button>`;
