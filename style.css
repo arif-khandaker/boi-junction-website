@@ -1593,7 +1593,7 @@ body.no-scroll .toast{bottom:auto;top:84px}
 @media (prefers-reduced-motion:reduce){.synopsis-box,.syn-dot{animation:none}}
 
 
-/* ---- লেখকের স্বাক্ষরসহ ---- */
+/* ---- লেখকের অটোগ্রাফ সহ ---- */
 .signed-badge{display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;padding:4px 11px;border:1px solid rgba(201,164,92,.55);border-radius:999px;color:#e2c98f;font-size:.82rem;letter-spacing:.01em;background:linear-gradient(90deg,rgba(201,164,92,.10),rgba(201,164,92,.02))}
 .signed-badge svg{flex:none}
 .cart-signed{display:flex;align-items:center;gap:5px;margin-top:3px;color:#8a6a22;font-size:.8rem}
@@ -1781,7 +1781,7 @@ html.ak-intro-on, html.ak-intro-on body{overflow:hidden}
 .chip-clear{font:inherit;background:none;border:0;color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
 .book[hidden],.featured-book[hidden]{display:none!important}
 
-/* ---------- কার্ট: স্বাক্ষর অংশ ---------- */
+/* ---------- কার্ট: অটোগ্রাফ অংশ ---------- */
 .cart-form fieldset.cart-sign{display:grid;gap:12px;border:1px dashed rgba(140,106,44,.6);border-radius:8px;padding:12px 14px 14px;margin:4px 0 2px;min-width:0;box-sizing:border-box}
 .cart-form fieldset.cart-sign legend{display:block;width:auto;padding:0 8px;margin:0;color:#8c6a2c;font-size:15px}
 .cart-form fieldset.cart-sign legend small{display:inline;margin-left:4px;opacity:.7;font-size:12px}
