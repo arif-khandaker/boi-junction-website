@@ -223,7 +223,7 @@ ${bar}
 <script type="application/json" id="bp-data">${SEARCH_DATA}</script>
 <script src="/firebase-config.js?v=${V}"></script>
 <script src="/reviews.js?v=${V}"></script>
-<script src="/book-page.js?v=${V2}"></script>
+<script src="/book-page.js?v=${V2}"></script><script src="/pretag.js?v=${V2}"></script>
 <script src="/sample-data.js?v=${V}"></script>
 <script src="/reader.js?v=${V}"></script>
 </body>
