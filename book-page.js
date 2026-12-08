@@ -20,6 +20,14 @@
   var addBtn = $("#bp-add"), buyBtn = $("#bp-buy");
   if (addBtn) addBtn.addEventListener("click", function () { add(addBtn.dataset.slug, true); toast("“" + addBtn.dataset.title + "” কার্টে যোগ হয়েছে"); });
   if (buyBtn) buyBtn.addEventListener("click", function () { add(buyBtn.dataset.slug, false); location.href = "/?cart=1"; });
+  /* রকমারির মতো গিফট অর্ডার লাইন */
+  var bar = $(".bp-bar");
+  if (bar && buyBtn) {
+    var g = document.createElement("div"); g.className = "bp-gift";
+    g.innerHTML = '<i>🎁</i><span>প্রিয়জনকে উপহার দিতে গিফট অর্ডার ক্লিক করুন</span><button type="button">গিফট অর্ডার</button>';
+    bar.insertBefore(g, bar.firstChild);
+    g.querySelector("button").addEventListener("click", function () { add(buyBtn.dataset.slug, false); location.href = "/?cart=1&gift=1"; });
+  }
 
   /* মেনু */
   var dr = $("#bp-drawer");
