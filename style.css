@@ -1593,7 +1593,7 @@ body.no-scroll .toast{bottom:auto;top:84px}
 @media (prefers-reduced-motion:reduce){.synopsis-box,.syn-dot{animation:none}}
 
 
-/* ---- লেখকের অটোগ্রাফ সহ ---- */
+/* ---- লেখকের অটোগ্রাফসহ ---- */
 .signed-badge{display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;padding:4px 11px;border:1px solid rgba(201,164,92,.55);border-radius:999px;color:#e2c98f;font-size:.82rem;letter-spacing:.01em;background:linear-gradient(90deg,rgba(201,164,92,.10),rgba(201,164,92,.02))}
 .signed-badge svg{flex:none}
 .cart-signed{display:flex;align-items:center;gap:5px;margin-top:3px;color:#8a6a22;font-size:.8rem}

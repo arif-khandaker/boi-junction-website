@@ -1907,7 +1907,7 @@ function forgetBuyer() {
   buyerSaved = false;
 }
 
-const SIGNED_LINE = "লেখকের অটোগ্রাফ সহ";
+const SIGNED_LINE = "লেখকের অটোগ্রাফসহ";
 const SIGNED_PEN = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
 const signedBadge = () => `<p class="signed-badge">${SIGNED_PEN}<span>${SIGNED_LINE}</span></p>`;
 
@@ -2020,7 +2020,7 @@ function renderCart() {
           </li>`;
         }).join("")}
       </ul>
-      <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফ সহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
+      <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
       ${cartFreeBar()}
       <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
@@ -2047,7 +2047,7 @@ function renderCart() {
           <label class="cart-radio"><input type="checkbox" id="cf-gift"${cartForm.gift ? " checked" : ""}> হ্যাঁ, এটি কাউকে উপহার দিচ্ছি</label>
           ${cartForm.gift ? `<label>যাঁকে উপহার দিচ্ছেন তাঁর নাম<input id="cf-giftto" maxlength="80" value="${esc(cartForm.giftTo)}" placeholder="যেমন: সুমি আপু"></label>
           <label>উপহারের কার্ডে কী লিখব?<input id="cf-giftcard" maxlength="200" value="${esc(cartForm.giftCard)}" placeholder="যেমন: শুভ জন্মদিন, ভালো থেকো সবসময়"></label>
-          <p class="cart-note">ঠিকানা ও মোবাইল নম্বর <strong>যাঁকে উপহার পাঠাচ্ছেন তাঁর</strong> দিন। দাম প্যাকেটে লেখা থাকবে না, লেখকের অটোগ্রাফ সহ সুন্দর করে পাঠানো হবে।</p>` : ""}
+          <p class="cart-note">ঠিকানা ও মোবাইল নম্বর <strong>যাঁকে উপহার পাঠাচ্ছেন তাঁর</strong> দিন। দাম প্যাকেটে লেখা থাকবে না, লেখকের অটোগ্রাফসহ সুন্দর করে পাঠানো হবে।</p>` : ""}
         </fieldset>
         <fieldset class="cart-sign">
           <legend>✎ লেখকের অটোগ্রাফ <small>— ঐচ্ছিক</small></legend>
