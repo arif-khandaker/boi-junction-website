@@ -1839,7 +1839,7 @@ const setCount = (st) => Math.min(...st.slugs.map((sl) => { const x = cart.find(
 const setSum = (st) => st.slugs.reduce((n, sl) => n + priceOf(bookBySlug(sl)), 0);
 const cartSets = () => SETS.map((st) => ({ st, k: setCount(st) })).filter((x) => x.k > 0);
 /* ভাউচার: কোড => ছাড়ের শতকরা হার। নতুন কোড এখানে যোগ করুন। */
-const VOUCHERS = {}; /* খালি থাকলে ভাউচারের ঘর দেখা যায় না। যেমন: { BOI10: { pct: 10, label: "১০% ছাড়" } } */
+const VOUCHERS = { BOIJUNCTION10: { pct: 10, label: "১০% ছাড়" }, KRISHNOCHURA10: { pct: 10, label: "১০% ছাড়" }, ARIF10: { pct: 10, label: "১০% ছাড়" }, KHANDAKER10: { pct: 10, label: "১০% ছাড়" } }; /* খালি থাকলে ভাউচারের ঘর দেখা যায় না। যেমন: { BOI10: { pct: 10, label: "১০% ছাড়" } } */
 const vcode = () => { const c = String(cartForm.voucher || "").toUpperCase(); return VOUCHERS[c] ? c : ""; };
 const cartBase = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
 const cartVoucherDiscount = () => (vcode() ? Math.round((cartBase() * VOUCHERS[vcode()].pct) / 100) : 0);
