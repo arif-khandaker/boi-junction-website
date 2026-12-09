@@ -13,6 +13,7 @@
       var bar = null, last = -1, unsub = null;
       function show(n, newest) {
         if (!bar) {
+          if (!document.getElementById("bj-alert-css")) { var st = document.createElement("style"); st.id = "bj-alert-css"; st.textContent = ".bj-alert{position:fixed;left:12px;right:12px;top:10px;z-index:9999;display:block;padding:13px 16px;border-radius:12px;background:#c9a45c;color:#1a1508;font-weight:600;font-size:15.5px;line-height:1.5;text-align:center;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.5)}.bj-alert[hidden]{display:none}"; document.head.appendChild(st); }
           bar = document.createElement("a");
           bar.className = "bj-alert"; bar.href = "/admin/";
           bar.setAttribute("role", "status");
