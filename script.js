@@ -1838,17 +1838,28 @@ const SETS = [
 const setCount = (st) => Math.min(...st.slugs.map((sl) => { const x = cart.find((c) => c.slug === sl); return x ? x.qty : 0; }));
 const setSum = (st) => st.slugs.reduce((n, sl) => n + priceOf(bookBySlug(sl)), 0);
 const cartSets = () => SETS.map((st) => ({ st, k: setCount(st) })).filter((x) => x.k > 0);
+/* ভাউচার: কোড => ছাড়ের শতকরা হার। নতুন কোড এখানে যোগ করুন। */
+const VOUCHERS = {}; /* খালি থাকলে ভাউচারের ঘর দেখা যায় না। যেমন: { BOI10: { pct: 10, label: "১০% ছাড়" } } */
+const vcode = () => { const c = String(cartForm.voucher || "").toUpperCase(); return VOUCHERS[c] ? c : ""; };
+const cartBase = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
+const cartVoucherDiscount = () => (vcode() ? Math.round((cartBase() * VOUCHERS[vcode()].pct) / 100) : 0);
 const cartSetDiscount = () => cartSets().reduce((n, x) => n + x.k * (setSum(x.st) - x.st.price), 0);
 const FREE_DELIVERY_MIN = 3000; /* এই টাকার বই কিনলে ডেলিভারি ফ্রি */
-const cartFreeDelivery = () => cartSets().length > 0 || cartTotal() >= FREE_DELIVERY_MIN;
+const cartFreeDelivery = () => cartSets().length > 0 || cartBase() >= FREE_DELIVERY_MIN;
 const deliveryFee = () => (cartFreeDelivery() ? 0 : 75);
 const BOOKING_FEE = 100; /* ফ্রি ডেলিভারির অর্ডারে অগ্রিম বুকিং চার্জ; পরে বইয়ের দাম থেকে বাদ যায় */
 const advAmount = () => (cartForm.payMode === "now" ? cartTotal() + deliveryFee() : deliveryFee() > 0 ? deliveryFee() : Math.min(BOOKING_FEE, cartTotal()));
 const advIsBooking = () => deliveryFee() === 0;
 const dueOnDelivery = () => cartTotal() + deliveryFee() - advAmount();
 const cartFreeReason = () => (cartSets().length > 0 ? "সেট অফারে" : `${taka(FREE_DELIVERY_MIN)}-এর বই কেনায়`);
+function voucherBox() {
+  if (!Object.keys(VOUCHERS).length) return "";
+  const on = vcode();
+  return `<div class="vch">${on ? `<p class="vch-ok">🎟 <strong>${esc(on)}</strong> প্রয়োগ হয়েছে — ${esc(VOUCHERS[on].label)}। <button type="button" class="link-btn" data-cart-act="vch-rm">সরান</button></p>`
+    : `<label for="cf-voucher">ভাউচার কোড আছে?</label><div class="vch-row"><input id="cf-voucher" autocapitalize="characters" autocomplete="off" value="${esc(cartForm.voucherInput)}" placeholder="কোডটি লিখুন"><button type="button" class="btn btn-outline-gold" data-cart-act="vch-apply">প্রয়োগ</button></div>`}</div>`;
+}
 function cartFreeBar() {
-  const t = cartTotal();
+  const t = cartBase();
   if (cartFreeDelivery()) return `<div class="free-bar is-done"><p>🎉 অভিনন্দন! ${esc(cartFreeReason())} আপনার <strong>ডেলিভারি ফ্রি</strong>।</p></div>`;
   const left = FREE_DELIVERY_MIN - t, pct = Math.max(4, Math.min(100, Math.round((t / FREE_DELIVERY_MIN) * 100)));
   return `<div class="free-bar"><p>🚚 আর <strong>${taka(left)}</strong>-এর বই নিলেই <strong>ডেলিভারি ফ্রি</strong>!</p><span class="free-track"><i style="width:${pct}%"></i></span></div>`;
@@ -1861,7 +1872,7 @@ function cartSuggest() {
   pool = pool.slice(0, 3);
   return `<div class="cart-suggest"><h4>এর সঙ্গে আরও নিতে পারেন</h4><div class="cs-row">${pool.map((b) => `<div class="cs-item">${b.cover ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy">` : ""}<strong>${esc(b.title)}</strong><em>${taka(priceOf(b))}</em><button type="button" class="btn btn-gold" data-cart-add="${esc(b.slug)}">+ যোগ করুন</button></div>`).join("")}</div></div>`;
 }
-const cartTotal = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
+const cartTotal = () => cartBase() - cartVoucherDiscount();
 
 /* অর্ডার পাঠানোর পর "যাত্রার টিকিট" বানানোর জন্য কার্টের ছবি (কার্ট খালি করার আগে) */
 function orderSnap(ref) {
@@ -1879,7 +1890,7 @@ function orderSnap(ref) {
 const newOrderRef = () => "BJ-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "0");
 let cartStep = "cart";
 let orderSending = false;
-const cartForm = { name: "", phone: "", address: "", area: "ঢাকার ভেতরে", note: "", signName: "", signMsg: "", gift: false, giftTo: "", giftCard: "", method: PAY.methods[0], trx: "", payMode: "adv" };
+const cartForm = { name: "", phone: "", address: "", area: "ঢাকার ভেতরে", note: "", signName: "", signMsg: "", gift: false, giftTo: "", giftCard: "", method: PAY.methods[0], trx: "", payMode: "adv", voucher: "", voucherInput: "" };
 
 /* ফিরতি পাঠকের জন্য: নাম, মোবাইল, ঠিকানা, এলাকা ও পেমেন্ট মাধ্যম এই ফোনেই সংরক্ষিত থাকে */
 const BUYER_KEY = "ak-buyer-v1";
@@ -1949,6 +1960,7 @@ function cartOrderMessage() {
     ...lines,
     "",
     ...cartSets().map((x) => `সেট: ${x.st.title} × ${toBn(x.k)} (ছাড় ধরে)`),
+    ...(cartVoucherDiscount() ? [`ভাউচার ${vcode()}: − ${taka(cartVoucherDiscount())}`] : []),
     `বইয়ের মোট দাম: ${taka(cartTotal())}`,
     cartFreeDelivery() ? `ডেলিভারি: ফ্রি (${cartFreeReason()}); সাথে লেখকের অটোগ্রাফ` : "ডেলিভারি খরচ: আলাদা (দয়া করে জানাবেন)",
     "",
@@ -2023,13 +2035,15 @@ function renderCart() {
       <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
       ${cartFreeBar()}
+      ${voucherBox()}
       <h4 class="pay-sum-h">চেকআউট সামারি</h4>
       <div class="pay-sum">
-        <p><span>বইয়ের দাম</span><b>${taka(total + cartSetDiscount())}</b></p>
+        <p><span>বইয়ের দাম</span><b>${taka(total + cartSetDiscount() + cartVoucherDiscount())}</b></p>
         ${cartSetDiscount() ? `<p class="pay-sum-save"><span>সেট ছাড়</span><b>− ${taka(cartSetDiscount())}</b></p>` : ""}
+        ${cartVoucherDiscount() ? `<p class="pay-sum-save"><span>ভাউচার ${esc(vcode())}</span><b>− ${taka(cartVoucherDiscount())}</b></p>` : ""}
         <p><span>ডেলিভারি চার্জ</span><b>${cartFreeDelivery() ? "ফ্রি" : "৭৫ টাকা"}</b></p>
         <p class="pay-sum-total"><span>বইয়ের মোট দাম</span><b>${taka(total)}</b></p>
-        ${cartSetDiscount() ? `<p class="pay-sum-saving"><span>আপনি সাশ্রয় করছেন</span><b>${taka(cartSetDiscount())}</b></p>` : ""}
+        ${cartSetDiscount() || cartVoucherDiscount() ? `<p class="pay-sum-saving"><span>আপনি সাশ্রয় করছেন</span><b>${taka(cartSetDiscount() + cartVoucherDiscount())}</b></p>` : ""}
       </div>
       ${cartSuggest()}
       <p class="cart-note">${cartFreeDelivery() ? `${cartFreeReason()} ডেলিভারি ফ্রি।` : `ডেলিভারি: সারা দেশে ${taka(75)}। এই চার্জ এখন পাঠাতে হবে, বইয়ের দাম বই হাতে পেয়ে দেবেন।`}</p>` + cartEbooksBlock();
@@ -2084,7 +2098,8 @@ function renderCart() {
       </fieldset>
       <h4 class="pay-sum-h">চেকআউট সামারি</h4>
       <div class="pay-sum">
-        <p><span>বইয়ের দাম</span><b>${taka(total)}</b></p>
+        <p><span>বইয়ের দাম</span><b>${taka(total + cartVoucherDiscount())}</b></p>
+        ${cartVoucherDiscount() ? `<p class="pay-sum-save"><span>ভাউচার ${esc(vcode())}</span><b>− ${taka(cartVoucherDiscount())}</b></p>` : ""}
         <p><span>ডেলিভারি (${esc(cartForm.area)})</span><b>${fee ? taka(fee) : "ফ্রি"}</b></p>
         ${adv ? `<p class="pay-sum-now"><span>${book ? "বুকিং চার্জ (বই থেকে বাদ)" : "ডেলিভারি চার্জ"} — এখন পাঠাবেন</span><b>${taka(advAmount())}</b></p>
         <p class="pay-sum-total"><span>বই হাতে পেয়ে দেবেন</span><b>${taka(dueOnDelivery())}</b></p>` : `<p class="pay-sum-total"><span>এখন পাঠাবেন</span><b>${taka(advAmount())}</b></p>`}
@@ -2132,6 +2147,12 @@ function cartAction(act, slug) {
   else if (act === "dec" && row) row.qty = Math.max(1, row.qty - 1);
   else if (act === "rm" && row) cart = cart.filter((x) => x.slug !== slug);
   else if (act === "forget") { forgetBuyer(); toast("সংরক্ষিত তথ্য মুছে ফেলা হয়েছে"); }
+  else if (act === "vch-apply") {
+    const c = String(cartForm.voucherInput || "").trim().toUpperCase();
+    if (!VOUCHERS[c]) { toast("এই ভাউচার কোডটি সঠিক নয়"); return; }
+    cartForm.voucher = c; cartForm.voucherInput = ""; toast(`ভাউচার প্রয়োগ হয়েছে: ${VOUCHERS[c].label}`);
+  }
+  else if (act === "vch-rm") { cartForm.voucher = ""; }
   else if (act === "to-cart") cartStep = "cart";
   else if (act === "add-set") { const st = SETS.find((z) => z.id === slug); if (st) { st.slugs.forEach((sl) => { if (!cart.some((c) => c.slug === sl)) cart.push({ slug: sl, qty: 1 }); }); cartStep = "cart"; saveCart(); updateFab(); openCart(); return; } }
   else if (act === "to-info") { cartStep = "info"; if (window.akTrack) akTrack("begin_checkout", { currency: "BDT", value: cartTotal() }); }
@@ -2173,7 +2194,7 @@ function cartAction(act, slug) {
       orderSending = false;
       if (!j || !j.success) throw new Error("fail");
       if (window.akTrack) akTrack("order_sent", { currency: "BDT", value: total, method: "site", items });
-      cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
+      cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = ""; cartForm.voucher = "";
       closeModal();
       toast(`ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। অর্ডার নম্বর: ${ref}`);
       if (window.bjSaveOrder) window.bjSaveOrder(snap, "site");
@@ -2188,7 +2209,7 @@ function cartAction(act, slug) {
     const snapWa = orderSnap(newOrderRef());
     if (openWhatsApp(`অর্ডার নম্বর: ${snapWa.ref}\n\n` + cartOrderMessage())) {
       if (window.akTrack) akTrack("order_sent", { currency: "BDT", value: cartTotal(), items: cart.map((x) => ({ item_id: x.slug, quantity: x.qty })) });
-      cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
+      cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = ""; cartForm.voucher = "";
       closeModal();
       toast("ধন্যবাদ! WhatsApp-এ অর্ডার পাঠিয়ে দিন");
       if (window.bjSaveOrder) window.bjSaveOrder(snapWa, "whatsapp");
@@ -2219,6 +2240,7 @@ document.addEventListener("input", (e) => {
   else if (t.id === "cf-phone") cartForm.phone = t.value;
   else if (t.id === "cf-address") cartForm.address = t.value;
   else if (t.id === "cf-note") cartForm.note = t.value;
+  else if (t.id === "cf-voucher") cartForm.voucherInput = t.value;
   else if (t.id === "cf-signname") cartForm.signName = t.value;
   else if (t.id === "cf-signmsg") cartForm.signMsg = t.value;
   else if (t.id === "cf-giftto") cartForm.giftTo = t.value;
