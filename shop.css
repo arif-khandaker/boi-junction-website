@@ -839,3 +839,7 @@ body.ih-on{padding-top:46px}
 .vch{margin:12px 0;padding:12px;border:1.5px dashed #b8923a;border-radius:12px;background:rgba(184,146,58,.08);color:#1a1407}
 .vch label{display:block;font-weight:600;margin-bottom:8px}.vch-row{display:flex;gap:8px}.vch-row input{flex:1;min-width:0;padding:10px 12px;border:1px solid #b8923a;border-radius:10px;font:inherit;text-transform:uppercase;background:#fff;color:#1a1407}
 .vch-row .btn{padding:10px 16px;white-space:nowrap}.vch-ok{margin:0;color:#1f7a35}
+
+/* হোমের কার্ডে এক ক্লিকে অর্ডার */
+.book .btn-buynow, .book-actions .btn-buynow { background: var(--rk-blue); color: #fff; border: 1px solid var(--rk-blue); min-height: 42px; }
+.book .btn-buynow:hover, .book-actions .btn-buynow:hover { background: var(--rk-blue-d); border-color: var(--rk-blue-d); color: #fff; }

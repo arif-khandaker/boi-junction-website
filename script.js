@@ -1373,6 +1373,7 @@ function renderBooks() {
       ${book.out ? '<p class="book-stock out">স্টকে নেই</p>' : canBuy(book) ? (book.preorder ? '<p class="book-stock pre">প্রি অর্ডার চলছে</p>' : '<p class="book-stock">স্টকে আছে</p>') : ""}
       ${canBuy(book) ? signedBadge() : ""}
       <div class="book-actions">
+        ${canBuy(book) ? `<button class="btn btn-buynow" data-cart-buy="${esc(book.slug)}">এখনই অর্ডার করুন</button>` : ""}
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
         ${sampleButton(i)}
         <button class="btn btn-outline-gold" data-open="book" data-index="${i}">বিস্তারিত</button>
@@ -2223,6 +2224,8 @@ function cartAction(act, slug) {
 document.addEventListener("click", (e) => {
   const add = e.target.closest("[data-cart-add]");
   if (add) { e.preventDefault(); addToCart(add.dataset.cartAdd); return; }
+  const buy = e.target.closest("[data-cart-buy]");
+  if (buy) { e.preventDefault(); addToCart(buy.dataset.cartBuy); cartStep = "cart"; openCart(); return; }
   if (e.target.closest("[data-cart-open]")) { openCart(); return; }
   const act = e.target.closest("[data-cart-act]");
   if (act) { e.preventDefault(); cartAction(act.dataset.cartAct, act.dataset.slug); }

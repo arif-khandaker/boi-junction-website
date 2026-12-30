@@ -12,10 +12,10 @@
     var shelf = $("#ebook-shelf"), rails = $("#rk-rails"), head = $("#rk-allhead"), featured = $("#featured-book");
     var bar = document.createElement("div"); bar.id = "rkb"; bar.className = "rkb";
     bar.innerHTML =
-      '<div class="rkb-tabs" role="tablist"><button type="button" data-tab="all" class="on">All</button><button type="button" data-tab="book">Book</button><button type="button" data-tab="ebook">E-book</button></div>' +
-      '<div class="rkb-row"><button type="button" data-act="filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filter</button>' +
-      '<button type="button" data-act="sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 12h7M4 17h4M17 6v12M17 18l-3-3M17 18l3-3"/></svg>Sort</button>' +
-      '<button type="button" data-act="best">Best Seller</button><button type="button" data-act="new">New Released</button></div>';
+      '<div class="rkb-tabs" role="tablist"><button type="button" data-tab="all" class="on">সব</button><button type="button" data-tab="book">ছাপা বই</button><button type="button" data-tab="ebook">ই-বুক</button></div>' +
+      '<div class="rkb-row"><button type="button" data-act="filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>ফিল্টার</button>' +
+      '<button type="button" data-act="sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 12h7M4 17h4M17 6v12M17 18l-3-3M17 18l3-3"/></svg>সাজান</button>' +
+      '<button type="button" data-act="best">সর্বাধিক বিক্রিত</button><button type="button" data-act="new">নতুন প্রকাশ</button></div>';
     box.insertBefore(bar, box.firstChild);
     box.classList.add("rkb-on");
     var st = { tab: "all", special: "" };
@@ -41,7 +41,7 @@
     }
     /* নিচের শিট: Filter ও Sort */
     var sheet = document.createElement("div"); sheet.className = "rkb-sheet"; sheet.hidden = true;
-    sheet.innerHTML = '<div class="rkb-bg"></div><div class="rkb-pan" role="dialog" aria-modal="true"><div class="rkb-ph"><b></b><button type="button" class="rkb-x" aria-label="Close">×</button></div><div class="rkb-pb"></div></div>';
+    sheet.innerHTML = '<div class="rkb-bg"></div><div class="rkb-pan" role="dialog" aria-modal="true"><div class="rkb-ph"><b></b><button type="button" class="rkb-x" aria-label="বন্ধ করুন">×</button></div><div class="rkb-pb"></div></div>';
     document.body.appendChild(sheet);
     var pb = $(".rkb-pb", sheet), pt = $(".rkb-ph b", sheet);
     function mirror(src, title) {
@@ -50,14 +50,14 @@
       return h + "</div>";
     }
     function openFilter() {
-      pt.textContent = "Filter";
-      pb.innerHTML = mirror(chips, "Category") + (price ? mirror(price, "Price") : "") + '<button type="button" class="rkb-go">Show books</button>';
+      pt.textContent = "ফিল্টার";
+      pb.innerHTML = mirror(chips, "ধরন") + (price ? mirror(price, "দাম") : "") + '<button type="button" class="rkb-go">বই দেখুন</button>';
       pb.dataset.kind = "filter"; sheet.hidden = false;
     }
     function openSort() {
-      pt.textContent = "Sort";
+      pt.textContent = "সাজান";
       var cur = sel ? sel.value : "";
-      var o = [["", "Default"], ["asc", "Price: Low to High"], ["desc", "Price: High to Low"]];
+      var o = [["", "ডিফল্ট"], ["asc", "দাম: কম থেকে বেশি"], ["desc", "দাম: বেশি থেকে কম"]];
       pb.innerHTML = '<div class="rkb-opts col">' + o.map(function (x) { return '<button type="button" class="' + (cur === x[0] ? "on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
       pb.dataset.kind = "sort"; sheet.hidden = false;
     }
@@ -70,7 +70,7 @@
       }
       var grp = b.closest(".rkb-opts"), blocks = $$(".rkb-opts", pb), src = blocks.indexOf(grp) === 0 ? chips : price;
       var real = src && $$("button", src)[+b.dataset.i]; if (real) real.click();
-      setTimeout(function () { pb.innerHTML = mirror(chips, "Category") + (price ? mirror(price, "Price") : "") + '<button type="button" class="rkb-go">Show books</button>'; }, 0);
+      setTimeout(function () { pb.innerHTML = mirror(chips, "ধরন") + (price ? mirror(price, "দাম") : "") + '<button type="button" class="rkb-go">বই দেখুন</button>'; }, 0);
     });
     bar.addEventListener("click", function (e) {
       var t = e.target.closest("[data-tab]"), a = e.target.closest("[data-act]");
