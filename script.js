@@ -73,7 +73,7 @@ const BOOKS = [
     price: "১৪০০ টাকা",
     pages: "৭০০",
     summary: "রাত ২টা ১৭ মিনিট। হাইওয়ের সিসিটিভিতে একটা কালো সেডান—পেছনের জানালায় এক মৃত তরুণীর মুখ। একই গাড়ি, একই নম্বর প্লেট, প্রতিবার ভিন্ন চালক।",
-    cover: "dhaka-metro-ga.jpg",
+    cover: "dhaka-metro-ga.webp",
   },
   {
     title: "অকূলপাথার",
@@ -92,7 +92,7 @@ const BOOKS = [
     price: "১৪০০ টাকা",
     pages: "৬৭৪",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3797-4.jpg",
+    cover: "3797-4.webp",
   },
   {
     title: "এখানে তাবিজ বিক্রি হয়",
@@ -108,7 +108,7 @@ const BOOKS = [
     price: "১৪০০ টাকা",
     pages: "৬১২",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "8448.jpg",
+    cover: "8448.webp",
   },
   {
     title: "বড়ো ভাই",
@@ -127,7 +127,7 @@ const BOOKS = [
     price: "১২০০ টাকা",
     pages: "৬৫৬",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3818.jpg",
+    cover: "3818.webp",
   },
   {
     title: "রজনীগন্ধা রিসোর্ট",
@@ -143,7 +143,7 @@ const BOOKS = [
     price: "১২০০ টাকা",
     pages: "৭০৪",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3997.jpg",
+    cover: "3997.webp",
   },
   {
     title: "আসমান জমিনের উপাখ্যান",
@@ -158,7 +158,7 @@ const BOOKS = [
     price: "১২০০ টাকা",
     pages: "৭২০",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3662.jpg",
+    cover: "3662.webp",
   },
   {
     title: "আজমেরী",
@@ -172,7 +172,7 @@ const BOOKS = [
     price: "৯০০ টাকা",
     pages: "৫০০",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3953.jpg",
+    cover: "3953.webp",
   },
   {
     title: "চন্দ্রমল্লিকা",
@@ -191,7 +191,7 @@ const BOOKS = [
     price: "১০০০ টাকা",
     pages: "৬৮২",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3843.jpg",
+    cover: "3843.webp",
   },
   {
     title: "বেদনা রঙের বাড়ি",
@@ -207,7 +207,7 @@ const BOOKS = [
     price: "৯০০ টাকা",
     pages: "৪৮২",
     summary: "[বইটির সংক্ষিপ্ত পরিচিতি — ২ থেকে ৪ লাইন।]",
-    cover: "3712.jpg",
+    cover: "3712.webp",
   },
   {
     title: "বনলতা সেন এখানে আছেন",
@@ -222,7 +222,7 @@ const BOOKS = [
     publisher: "আহমদ পাবলিশিং হাউজ",
     price: "৬০০ টাকা",
     summary: "",
-    cover: "banalata-sen.jpg",
+    cover: "banalata-sen.webp",
   },
   {
     title: "অজাত",
@@ -237,7 +237,7 @@ const BOOKS = [
     price: "৮০০ টাকা",
     pages: "৪০০",
     summary: "",
-    cover: "ajat.jpg",
+    cover: "ajat.webp",
   },
   {
     title: "চৌকাঠ",
@@ -253,7 +253,7 @@ const BOOKS = [
     price: "৮০০ টাকা",
     pages: "৪৫০",
     summary: "",
-    cover: "choukath.jpg",
+    cover: "choukath.webp",
   },
   {
     title: "ঊনমানুষ",
@@ -268,7 +268,7 @@ const BOOKS = [
     publisher: "অনিন্দ্য প্রকাশ",
     price: "৮০০ টাকা",
     summary: "",
-    cover: "unamanush.jpg",
+    cover: "unamanush.webp",
   },
   {
     title: "মুখ কিংবা মুখোশ",
@@ -281,7 +281,7 @@ const BOOKS = [
     publisher: "কলি প্রকাশনী",
     price: "৫৫০ টাকা",
     summary: "",
-    cover: "mukh-kingba-mukhosh.jpg",
+    cover: "mukh-kingba-mukhosh.webp",
   },
   {
     title: "একদিন",
@@ -297,7 +297,7 @@ const BOOKS = [
     publisher: "অনন্যা প্রকাশনী",
     price: "৫০০ টাকা",
     summary: "",
-    cover: "ekdin.jpg",
+    cover: "ekdin.webp",
   },
   {
     title: "গুলশান",
@@ -312,7 +312,7 @@ const BOOKS = [
     publisher: "অনিন্দ্য প্রকাশ",
     price: "৮০০ টাকা",
     summary: "",
-    cover: "gulshan.jpg",
+    cover: "gulshan.webp",
   },
   {
     title: "নীরা",
@@ -327,7 +327,7 @@ const BOOKS = [
     publisher: "অনিন্দ্য প্রকাশ",
     price: "৮০০ টাকা",
     summary: "",
-    cover: "nira.jpg",
+    cover: "nira.webp",
   },
   {
     title: "ডুববো বলে ডুবছি জলে",
@@ -343,7 +343,7 @@ const BOOKS = [
     publisher: "জলধি",
     price: "২৫০ টাকা",
     summary: "",
-    cover: "dubbo-bole.jpg",
+    cover: "dubbo-bole.webp",
   },
   {
     title: "দাফন",
@@ -360,7 +360,7 @@ const BOOKS = [
     price: "৭৫০ টাকা",
     pages: "৪৫০",
     summary: "",
-    cover: "dafon.jpg",
+    cover: "dafon.webp",
   },
   {
     title: "ফাল্গুনী লেন",
@@ -375,7 +375,7 @@ const BOOKS = [
     price: "৭০০ টাকা",
     pages: "৪৫০",
     summary: "",
-    cover: "falguni-lane.jpg",
+    cover: "falguni-lane.webp",
   },
   {
     title: "রাজধানী",
@@ -392,7 +392,7 @@ const BOOKS = [
     price: "৩৫০ টাকা",
     pages: "১৫০",
     summary: "",
-    cover: "rajdhani.jpg",
+    cover: "rajdhani.webp",
   },
   {
     title: "রাজপাট",
@@ -409,7 +409,7 @@ const BOOKS = [
     price: "৮০০ টাকা",
     pages: "৪০০",
     summary: "",
-    cover: "rajpat.jpg",
+    cover: "rajpat.webp",
   },
   {
     title: "অশ্বারোহী",
@@ -425,7 +425,7 @@ const BOOKS = [
     price: "২৫০ টাকা",
     pages: "১৫০",
     summary: "",
-    cover: "ashwarohi.jpg",
+    cover: "ashwarohi.webp",
   },
   {
     title: "নাগরদোলা",
@@ -440,7 +440,7 @@ const BOOKS = [
     price: "৪৭০ টাকা",
     pages: "২৫০",
     summary: "",
-    cover: "nagardola.jpg",
+    cover: "nagardola.webp",
   },
   {
     title: "অরু এখন কারাগারে",
@@ -457,7 +457,7 @@ const BOOKS = [
     price: "২৫০ টাকা",
     pages: "১৫০",
     summary: "",
-    cover: "aru-ekhon-karagare.jpg",
+    cover: "aru-ekhon-karagare.webp",
   },
   {
     title: "নগরে নরক",
@@ -474,7 +474,7 @@ const BOOKS = [
     price: "৫২৫ টাকা",
     pages: "৩৫০",
     summary: "",
-    cover: "nagare-narok.jpg",
+    cover: "nagare-narok.webp",
   },
   {
     title: "ও মন তোমাকে দেখাবো আমার চোখের শ্রাবণ",
@@ -488,7 +488,7 @@ const BOOKS = [
     publisher: "শোভা প্রকাশ",
     price: "৪০০ টাকা",
     summary: "",
-    cover: "o-mon-tomake.jpg",
+    cover: "o-mon-tomake.webp",
   },
   {
     title: "কৃষ্ণচূড়া তোমাকে দিলাম",
@@ -503,7 +503,7 @@ const BOOKS = [
     publisher: "অনন্যা প্রকাশনী",
     price: "৪০০ টাকা",
     summary: "",
-    cover: "krishnachura.jpg",
+    cover: "krishnachura.webp",
   },
   {
     title: "গঙ্গাযমুনা",
@@ -518,7 +518,7 @@ const BOOKS = [
     publisher: "শোভা প্রকাশ",
     price: "৫৬০ টাকা",
     summary: "",
-    cover: "gangajamuna.jpg",
+    cover: "gangajamuna.webp",
   },
   {
     title: "ষোলো আনা",
@@ -532,7 +532,7 @@ const BOOKS = [
     publisher: "অনন্যা প্রকাশনী",
     price: "৩০০ টাকা",
     summary: "",
-    cover: "sholo-ana.jpg",
+    cover: "sholo-ana.webp",
   },
   {
     title: "তুমি এসেছিলে পূর্ণিমা সন্ধ্যায়",
@@ -546,7 +546,7 @@ const BOOKS = [
     price: "২৫০ টাকা",
     pages: "৯০",
     summary: "",
-    cover: "tumi-esechile.jpg",
+    cover: "tumi-esechile.webp",
   },
   {
     title: "তিলোত্তমা",
@@ -560,7 +560,7 @@ const BOOKS = [
     price: "২৭০ টাকা",
     pages: "১৩৫",
     summary: "",
-    cover: "tilottoma.jpg",
+    cover: "tilottoma.webp",
   },
   {
     title: "নীল মানুষ",
@@ -576,7 +576,7 @@ const BOOKS = [
     price: "২৫০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "nil-manush.jpg",
+    cover: "nil-manush.webp",
   },
   {
     title: "রোকসানা",
@@ -592,7 +592,7 @@ const BOOKS = [
     price: "৩০০ টাকা",
     pages: "১৫০",
     summary: "",
-    cover: "roksana.jpg",
+    cover: "roksana.webp",
   },
   {
     title: "জনমভর",
@@ -607,7 +607,7 @@ const BOOKS = [
     price: "৭৫০ টাকা",
     pages: "৭০০",
     summary: "",
-    cover: "jonomvor.jpg",
+    cover: "jonomvor.webp",
   },
   {
     title: "আকাশ দেখার নিমন্ত্রণে",
@@ -624,7 +624,7 @@ const BOOKS = [
     price: "৬০০ টাকা",
     pages: "৩৫০",
     summary: "",
-    cover: "akash-dekhar-nimontrone.jpg",
+    cover: "akash-dekhar-nimontrone.webp",
   },
   {
     title: "বনলতা এক্সপ্রেস",
@@ -639,7 +639,7 @@ const BOOKS = [
     price: "৩০০ টাকা",
     pages: "১৫০",
     summary: "",
-    cover: "banalata-express.jpg",
+    cover: "banalata-express.webp",
   },
   {
     title: "চামেলি কটেজ",
@@ -655,7 +655,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "chameli-cottage.jpg",
+    cover: "chameli-cottage.webp",
   },
   {
     title: "অর্ধেক প্রেম অর্ধেক বিরহ",
@@ -670,7 +670,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "ordhek-prem-ordhek-biroho.jpg",
+    cover: "ordhek-prem-ordhek-biroho.webp",
   },
   {
     title: "পৃথিবীর জন্য ভালোবাসা",
@@ -684,7 +684,7 @@ const BOOKS = [
     price: "২৫০ টাকা",
     pages: "১৫০",
     summary: "",
-    cover: "prithibir-jonno-bhalobasa.jpg",
+    cover: "prithibir-jonno-bhalobasa.webp",
   },
   {
     title: "যে শহরে তুমি নেই",
@@ -698,7 +698,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "je-shohore-tumi-nei.jpg",
+    cover: "je-shohore-tumi-nei.webp",
   },
   {
     title: "কাজলবউ",
@@ -713,7 +713,7 @@ const BOOKS = [
     price: "২৫০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "kajalbou.jpg",
+    cover: "kajalbou.webp",
   },
   {
     title: "রাজেশ্বরী",
@@ -728,7 +728,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "rajeshwari.jpg",
+    cover: "rajeshwari.webp",
   },
   {
     title: "হাজার বসন্ত তোমার অপেক্ষায়",
@@ -742,7 +742,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "hajar-basanta-tomar-opekkhay.jpg",
+    cover: "hajar-basanta-tomar-opekkhay.webp",
   },
   {
     title: "মেঘমালা",
@@ -756,7 +756,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৮০",
     summary: "",
-    cover: "meghmala.jpg",
+    cover: "meghmala.webp",
   },
   {
     title: "বালুচরের বালিকা",
@@ -771,7 +771,7 @@ const BOOKS = [
     price: "২০০ টাকা",
     pages: "৯৬",
     summary: "",
-    cover: "baluchorer-balika.jpg",
+    cover: "baluchorer-balika.webp",
   },
 ];
 
@@ -801,7 +801,7 @@ const EBOOKS = [
     year: "২০২৫",
     publisher: "বইটই",
     pages: "৪৬",
-    cover: "brishti-tomake-dilam.jpg",
+    cover: "brishti-tomake-dilam.webp",
     link: "https://link.boitoi.com.bd/KhHXZ",
   },
   {
@@ -819,7 +819,7 @@ const EBOOKS = [
     publisher: "বইটই",
     pages: "১১২",
     price: "৫০ টাকা",
-    cover: "ek-dupurer-nirjonotay.jpg",
+    cover: "ek-dupurer-nirjonotay.webp",
     link: "https://link.boitoi.com.bd/CBqt",
   },
   {
@@ -838,7 +838,7 @@ const EBOOKS = [
     publisher: "বইটই",
     pages: "১১৪",
     price: "৫০ টাকা",
-    cover: "holud-fuler-khopa.jpg",
+    cover: "holud-fuler-khopa.webp",
     link: "https://link.boitoi.com.bd/bNgx",
   },
   {
@@ -863,7 +863,7 @@ const EBOOKS = [
     year: "২০২৪",
     publisher: "বইটই",
     price: "৫০ টাকা",
-    cover: "ei-shohore-shiuli-fote.jpg",
+    cover: "ei-shohore-shiuli-fote.webp",
     link: "https://link.boitoi.com.bd/YpGi",
   },
   {
@@ -878,7 +878,7 @@ const EBOOKS = [
     year: "২০২৪",
     publisher: "বইটই",
     price: "১০০ টাকা",
-    cover: "sedin-brishti-holo.jpg",
+    cover: "sedin-brishti-holo.webp",
     link: "https://link.boitoi.com.bd/cHsQ",
   },
   {
@@ -891,7 +891,7 @@ const EBOOKS = [
     genre: "গল্পগ্রন্থ",
     publisher: "বইঘর",
     price: "৪০ টাকা",
-    cover: "topon-bagchir-ekdin.jpg",
+    cover: "topon-bagchir-ekdin.webp",
     link: "https://share.google/9dxCckZesGoMHEzYS",
   },
   {
@@ -903,7 +903,7 @@ const EBOOKS = [
     genre: "উপন্যাস",
     publisher: "বইঘর",
     price: "৭৫ টাকা",
-    cover: "sedin-choitromash.jpg",
+    cover: "sedin-choitromash.webp",
     link: "https://share.google/7nQes6bF4Sv5sAXIz",
   },
   {
@@ -915,7 +915,7 @@ const EBOOKS = [
     genre: "গল্পগ্রন্থ",
     publisher: "বইঘর",
     price: "৩০ টাকা",
-    cover: "laboni.jpg",
+    cover: "laboni.webp",
     link: "https://share.google/wV9Rxfz3qOtxWfSQe",
   },
   {
@@ -927,7 +927,7 @@ const EBOOKS = [
     genre: "গল্পগ্রন্থ",
     publisher: "বইঘর",
     price: "৯০ টাকা",
-    cover: "je-nodi-fere-na.jpg",
+    cover: "je-nodi-fere-na.webp",
     link: "https://share.google/VN6LvRCafeuerNiFP",
   },
 ];
